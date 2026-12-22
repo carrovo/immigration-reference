@@ -1,4 +1,5 @@
 import createMDX from '@next/mdx';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -14,4 +15,9 @@ const withMDX = createMDX({
   },
 });
 
-export default withMDX(nextConfig);
+// Keep production builds from overwriting a running development server's assets.
+export default (phase) =>
+  withMDX({
+    ...nextConfig,
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+  });

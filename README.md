@@ -24,6 +24,8 @@ npm run build
 
 `npm run build` 会同时检查 TypeScript，并静态导出所有页面到 `out/`。
 
+开发预览缓存使用 `.next-dev/`，生产构建使用 `.next/`，因此运行构建不会覆盖正在运行的预览服务的 CSS 和脚本。修改 Next.js 配置后需要重启开发服务。
+
 依赖已升级至 Next.js 15、React 19 与 next-mdx-remote 6。`package.json` 的覆盖规则将 PostCSS 统一到修复版本，并修复旧版 ESLint 引入的 brace-expansion；升级这些依赖时应同步复查覆盖规则。可运行 `npm audit` 复查安全报告。ESLint 8 仍可能显示停止维护提示。
 
 ## 技术栈

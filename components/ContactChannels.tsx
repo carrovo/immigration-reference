@@ -6,6 +6,8 @@ function WechatCode({ consultant = false }: { consultant?: boolean }) {
   return (
     <svg
       className="wechat-code"
+      width="260"
+      height="260"
       viewBox={consultant ? '966 434 360 360' : '242 434 360 360'}
       role="img"
       aria-label={label}
