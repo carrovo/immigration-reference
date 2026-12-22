@@ -88,6 +88,11 @@ export default async function ProjectPage({ params }: PageProps) {
           <TOC items={tocItems} />
         </aside>
       </article>
+      <section className="article-contact" aria-labelledby="project-contact-title">
+        <h2 id="project-contact-title">这个方向，适合你的下一程吗？</h2>
+        <p>带上个人背景、意向目的地与想了解的问题，通过微信或邮箱联系佳鼎，进一步讨论准备方向。</p>
+        <Link className="button button-primary" href="/contact">联系佳鼎顾问 ↗</Link>
+      </section>
       <div className="mt-6 md:hidden">
         <TOC items={tocItems} />
       </div>

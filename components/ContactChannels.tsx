@@ -3,17 +3,20 @@ import { siteContent } from '@/content/site';
 
 function WechatCode({ consultant = false }: { consultant?: boolean }) {
   const label = consultant ? '主要顾问微信二维码' : '佳鼎出国移民超市公众号二维码';
+  const crop = consultant ? { x: 969, y: 438, size: 352 } : { x: 246, y: 438, size: 354 };
+  const clipId = consultant ? 'consultant-qr-crop' : 'account-qr-crop';
   return (
     <svg
       className="wechat-code"
       width="260"
       height="260"
-      viewBox={consultant ? '966 434 360 360' : '242 434 360 360'}
+      viewBox={`${crop.x} ${crop.y} ${crop.size} ${crop.size}`}
       role="img"
       aria-label={label}
     >
       <title>{label}</title>
-      <image href={siteContent.contactImage} width="1587" height="1827" />
+      <defs><clipPath id={clipId}><rect x={crop.x} y={crop.y} width={crop.size} height={crop.size} /></clipPath></defs>
+      <image href={siteContent.contactImage} width="1587" height="1827" clipPath={`url(#${clipId})`} />
     </svg>
   );
 }

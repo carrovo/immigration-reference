@@ -1247,3 +1247,66 @@ h2 {
   .brand .brand-logo { width: min(260px, 65vw); height: auto; }
   .footer-bottom { flex-wrap: wrap; }
 }
+
+/* Jardins brand: indigo anchors, warm orange accents, generous white space. */
+:root { --brand-blue: #252476; --brand-blue-deep: #181954; --brand-orange: #ed991a; --color-accent: #2c328b; --color-border: #e1e5ef; }
+.hero h1 span { color: var(--brand-blue); }
+.eyebrow { color: #5b6291; }
+.site-nav .nav-cta, .button-primary, .search-box button { background: var(--brand-blue); color: white; }
+.site-nav .nav-cta:hover, .button-primary:hover, .search-box button:hover { background: var(--brand-blue-deep); }
+.hero-index i { background: #edc77e; }
+.section-soft { background: #f5f7fc; }
+.service-grid { gap: 20px; }
+.service-item { border: 1px solid #e3e7f4; border-radius: 18px; background: #f0f3fe; padding: 28px; }
+.service-item:nth-child(2), .service-item:nth-child(5) { background: #fff5e7; border-color: #f4e4ca; }
+.service-item:nth-child(3), .service-item:nth-child(6) { background: #f4f5fa; }
+.service-item .step-number { display: inline-flex; align-items: center; justify-content: center; padding: 0; width: 30px; height: 30px; border-radius: 9px; background: #fff; color: var(--brand-blue); }
+.service-item:nth-child(2) .step-number, .service-item:nth-child(5) .step-number { color: #9b5d06; }
+.destination-overview { background: #f7f8fc; border: 1px solid #e6e9f2; }
+.destination-overview li { border: 1px solid #e1e5f1; color: #343c70; }
+.program-card { border: 1px solid #e2e6f2; }
+.program-card:nth-child(1) { background: #ebefff; }
+.program-card:nth-child(2) { background: #fff3df; border-color: #f3dfb9; }
+.program-card:nth-child(3) { background: #f0f4fc; }
+.program-wordmark { color: #a9b4e0; }
+.program-card:nth-child(2) .program-wordmark { color: #d5ac65; }
+.program-ca .program-wordmark { color: #a5b7d7; }
+.program-copy h3 { color: #24295e; }
+.card-bottom { border-color: #d4dbed; }
+.circle-arrow { background: white; color: var(--brand-blue); }
+.program-card:nth-child(2) .card-bottom { border-color: #ead8b7; }
+.step-number { color: var(--brand-blue); }
+.about-art { background: #252476; }
+.about-art > span, .about-art b { color: white; }
+.about-art small { color: #d7d7fa; }
+.about-orbit { border-color: #55569a; }
+.about-art::after { content: ''; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--brand-orange); right: -42px; top: -44px; }
+.location-pair { display: flex; gap: 20px; align-items: center; margin-top: 28px; }
+.location-pair > span { padding: 10px 16px; border: 1px solid #dce1ef; background: white; border-radius: 12px; color: var(--brand-blue); font-size: 15px; }
+.location-pair small { display: block; font-size: 8px; letter-spacing: .08em; color: #687198; margin-top: 2px; }
+.location-pair i { color: #b87b19; font-style: normal; }
+.home-contact { border-top: 1px solid #e8e9f2; }
+.contact-wechat { background: #f0f3ff; border: 1px solid #e0e5f6; }
+.contact-card:nth-child(2) { background: #fff8ee; border-color: #f0e1c9; }
+.contact-account { background: #f7f8fc; }
+.wechat-code { height: auto; }
+.project-result { border-left: 3px solid #8a99cd; }
+.project-results > li:nth-child(even) .project-result { border-left-color: #dcaa54; }
+.project-result:hover { background: #f5f7ff; border-color: #8998cd; }
+.result-country { color: var(--brand-blue); }
+.result-tag { background: #edf0f9; color: #586087; }
+.project-browse { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+.project-browse a { padding: 8px 15px; border: 1px solid #e1e5f1; border-radius: 99px; color: var(--brand-blue); font-size: 13px; }
+.project-browse a:hover { background: #eef1fc; border-color: #8b9bce; }
+.article-contact { border-radius: 18px; padding: 28px; background: #f0f3ff; margin-top: 40px; }
+.article-contact h2 { font-size: 23px; margin-bottom: 10px; }
+.article-contact p { color: var(--color-muted); margin-bottom: 20px; font-size: 14px; }
+@media (max-width: 760px) {
+ .service-item { padding: 22px; }
+ .location-pair { gap: 12px; }
+ .about-art small { letter-spacing: .08em; font-size: 8px; }
+}
+.destination-overview li { padding: 0; }
+.destination-overview li a { display: block; padding: 7px 16px; border-radius: inherit; }
+.destination-overview li a:hover { background: #e7ecfa; }
+.project-reading-note { font-size: 13px; color: var(--color-muted); line-height: 1.9; margin-bottom: 28px; padding: 18px 22px; background: #fff6e6; border-left: 3px solid #e5aa41; border-radius: 0 10px 10px 0; }

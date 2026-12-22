@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getProjects } from '@/lib/content';
 import { SearchBox } from '@/components/SearchBox';
 import { siteContent } from '@/content/site';
+import { countryName } from '@/lib/countries';
 
 const countries: Record<string, string> = { US: '美国', CA: '加拿大' };
 const labels: Record<string, { name: string; subtitle: string }> = {
@@ -61,7 +62,10 @@ export default function HomePage() {
         <div className="destination-overview">
           <h3>主营国家与地区</h3>
           <p>美国、加拿大、澳新、英国、欧洲及亚洲多个目的地的移民与签证咨询。</p>
-          <ul>{siteContent.destinations.map(destination => <li key={destination}>{destination}</li>)}</ul>
+          <ul>{siteContent.destinations.map(destination => {
+            const country = projects.find(project => countryName(project.country) === destination)?.country;
+            return <li key={destination}><Link href={country ? `/projects?country=${country}` : '/contact'}>{destination} <span aria-hidden="true">↗</span></Link></li>;
+          })}</ul>
           <p className="section-note">欧洲方向涵盖希腊、葡萄牙、西班牙、塞浦路斯、马耳他等。具体项目与办理范围，请向顾问咨询。</p>
         </div>
       </section>
@@ -154,7 +158,7 @@ export default function HomePage() {
               <br />
               <b>更近的了解。</b>
             </span>
-            <small>JARDINS · KUNMING</small>
+            <small>JARDINS · KUNMING & UNITED STATES</small>
           </div>
           <div className="about-copy">
             <p className="eyebrow">ABOUT US</p>
@@ -162,6 +166,7 @@ export default function HomePage() {
               {siteContent.about.title}
             </h2>
             <p className="section-description">{siteContent.about.description}</p>
+            <div className="location-pair" aria-label="昆明与美国"><span>昆明 <small>KUNMING</small></span><i aria-hidden="true">↔</i><span>美国 <small>UNITED STATES</small></span></div>
             <p className="about-values">专业 · 诚信 · 贴心服务</p>
             <Link href="/contact" className="text-link">认识佳鼎，从一次沟通开始 →</Link>
           </div>
