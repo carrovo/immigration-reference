@@ -1,57 +1,50 @@
 import fs from 'fs';
 import path from 'path';
+import Link from 'next/link';
 import type { Metadata } from 'next';
-
-const FAQ_PATH = path.join(process.cwd(), 'content', 'faq.json');
 
 export const metadata: Metadata = {
   title: '常见问题',
-  description: '移民项目常见问题汇总',
+  description: '移民项目资料的使用说明与常见问题。',
 };
-
 export interface FAQItem {
   question: string;
   answer: string;
   category?: string;
 }
-
 function getFAQ(): FAQItem[] {
-  if (!fs.existsSync(FAQ_PATH)) return [];
-  const raw = fs.readFileSync(FAQ_PATH, 'utf-8');
-  const data = JSON.parse(raw);
-  return Array.isArray(data) ? data : data.items ?? [];
+  const file = path.join(process.cwd(), 'content', 'faq.json');
+  if (!fs.existsSync(file)) return [];
+  const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
+  return Array.isArray(data) ? data : (data.items ?? []);
 }
-
 export default function FAQPage() {
   const items = getFAQ();
-
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 md:py-8 prose-zone">
-      <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100 mb-2">
-        常见问题
-      </h1>
-      <p className="text-stone-600 dark:text-stone-400 mb-8">
-        以下为常见问题汇总，供快速查阅。
-      </p>
-      <ul className="list-none pl-0 space-y-6">
-        {items.length === 0 ? (
-          <li className="text-stone-500 dark:text-stone-400">暂无 FAQ 内容</li>
-        ) : (
+    <div className="page-shell faq-shell">
+      <div className="page-intro">
+        <p className="eyebrow">A LITTLE MORE CLARITY</p>
+        <h1>你可能想了解。</h1>
+        <p>从资料的使用方式，到项目的基本区别，在这里找到线索。</p>
+      </div>
+      <div>
+        {items.length ? (
           items.map((item, i) => (
-            <li
-              key={i}
-              className="border-b border-stone-200 dark:border-stone-700 pb-6 last:border-0"
-            >
-              <h2 className="text-lg font-semibold text-stone-800 dark:text-stone-200 mb-2">
-                {item.question}
-              </h2>
-              <div className="text-stone-600 dark:text-stone-400 text-sm leading-relaxed whitespace-pre-line">
-                {item.answer}
-              </div>
-            </li>
+            <details className="faq-item" key={i}>
+              <summary>{item.question}</summary>
+              <div className="faq-answer">{item.answer}</div>
+            </details>
           ))
+        ) : (
+          <p>常见问题正在整理中。</p>
         )}
-      </ul>
+      </div>
+      <p className="section-description">
+        想进一步了解？
+        <Link href="/projects" className="text-link">
+          浏览项目资料 <span aria-hidden="true">→</span>
+        </Link>
+      </p>
     </div>
   );
 }

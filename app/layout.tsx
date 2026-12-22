@@ -1,57 +1,45 @@
-import type { Metadata } from 'next';
-import { Noto_Sans_SC, Noto_Serif_SC } from 'next/font/google';
-import './globals.css';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-
-const notoSans = Noto_Sans_SC({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-  variable: '--font-noto-sans-sc',
-  display: 'swap',
-});
-
-const notoSerif = Noto_Serif_SC({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-noto-serif-sc',
-  display: 'swap',
-});
+import './globals.css';
+import { SiteHeader } from '@/components/SiteHeader';
+import { BrandMark } from '@/components/BrandMark';
+import { siteContent } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: '移民项目资料库',
-  description: '移民项目参考与资料索引，供客户延伸阅读',
-  viewport: 'width=device-width, initial-scale=1',
+  title: { default: `${siteContent.name}｜让下一程，更清晰`, template: `%s｜${siteContent.name}` },
+  description:
+    '从项目资料到规划准备，让信息更清晰，让选择更从容。查阅美国、加拿大移民项目与常见问题。',
 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#fafafa' };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN" className={`${notoSans.variable} ${notoSerif.variable}`}>
-      <body className="min-h-screen antialiased">
-        <header className="sticky top-0 z-50 border-b border-stone-200 dark:border-stone-700 bg-white/95 dark:bg-stone-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-          <div className="mx-auto max-w-4xl px-4 py-3 flex items-center justify-between gap-4">
-            <Link href="/" className="font-semibold text-stone-800 dark:text-stone-100">
-              移民项目资料库
-            </Link>
-            <nav className="flex items-center gap-4 text-sm">
-              <Link href="/projects" className="text-stone-600 dark:text-stone-400 hover:text-teal-600 dark:hover:text-teal-400">
-                项目列表
+    <html lang="zh-CN">
+      <body>
+        <a href="#main-content" className="skip-link">
+          跳至主要内容
+        </a>
+        <SiteHeader />
+        <main id="main-content">{children}</main>
+        <footer className="site-footer">
+          <div className="container footer-top">
+            <div>
+              <Link href="/" className="brand">
+                <BrandMark />
+                <span>{siteContent.name}</span>
               </Link>
-              <Link href="/faq" className="text-stone-600 dark:text-stone-400 hover:text-teal-600 dark:hover:text-teal-400">
-                常见问题
-              </Link>
-              <Link href="/assessment" className="text-stone-600 dark:text-stone-400 hover:text-teal-600 dark:hover:text-teal-400">
-                免费评估
-              </Link>
+              <p className="footer-tagline">让信息更清晰，让选择更从容。</p>
+            </div>
+            <nav aria-label="页脚导航">
+              <Link href="/projects">项目资料</Link>
+              <Link href="/faq">常见问题</Link>
+              <Link href="/assessment">规划准备</Link>
             </nav>
           </div>
-        </header>
-        <main>{children}</main>
-        <footer className="border-t border-stone-200 dark:border-stone-700 mt-12 py-6 text-center text-sm text-stone-500 dark:text-stone-400">
-          <p>本资料库仅供参考，不构成法律或移民建议。请以官方与律师意见为准。</p>
+          <div className="container footer-bottom">
+            <p>本站资料仅供参考，不构成法律或移民建议。具体要求请以官方信息及专业人士意见为准。</p>
+            <span>{siteContent.englishName}</span>
+          </div>
         </footer>
       </body>
     </html>

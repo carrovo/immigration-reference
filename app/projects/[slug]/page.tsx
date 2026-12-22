@@ -1,15 +1,25 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { countryName } from '@/lib/countries';
 import { compileMDX } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import { getProjectBySlug, getAllProjectSlugs } from '@/lib/content';
 import { extractTOCFromContent } from '@/lib/toc';
 import { TOC } from '@/components/TOC';
 import { SourcesList } from '@/components/SourcesList';
 import { Disclaimer } from '@/components/Disclaimer';
-import { useMDXComponents } from '@/components/mdx-components';
+import { getMDXComponents } from '@/components/mdx-components';
 import { rehypeHeadingId } from '@/lib/rehype-heading-id';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const doc = getProjectBySlug(slug);
+  return { title: doc?.title ?? '项目未找到', description: doc?.summary };
 }
 
 export async function generateStaticParams() {
@@ -23,25 +33,31 @@ export default async function ProjectPage({ params }: PageProps) {
   if (!doc) notFound();
 
   const tocItems = extractTOCFromContent(doc.content);
-  const components = useMDXComponents();
+  const components = getMDXComponents();
 
   const { content: mdxContent } = await compileMDX({
     source: doc.content,
     components,
     options: {
       mdxOptions: {
+        remarkPlugins: [remarkGfm],
         rehypePlugins: [rehypeHeadingId],
       },
     },
   });
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 md:py-8">
+    <div className="page-shell article-shell">
+      <div className="article-breadcrumb">
+        <Link href="/projects">项目资料</Link>
+        <span aria-hidden="true"> / </span>
+        <span>{countryName(doc.country)}</span>
+      </div>
       <article className="md:grid md:grid-cols-[1fr_200px] md:gap-8">
         <div className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="rounded bg-teal-100 dark:bg-teal-900/50 px-2 py-0.5 text-sm font-medium text-teal-800 dark:text-teal-200">
-              {doc.country}
+              {countryName(doc.country)}
             </span>
             {doc.programTags.map((tag) => (
               <span

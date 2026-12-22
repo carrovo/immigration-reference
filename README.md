@@ -2,9 +2,31 @@
 
 面向中国用户的中文移民项目资料库 / 客户参考站，用于公众号延伸阅读与客户分享。低维护、无数据库、无 CMS，内容为 Markdown/MDX，可静态导出部署至国内云或 CDN。
 
+## 当前界面与占位内容
+
+界面采用白色与浅灰背景、系统字体、大标题和少量蓝色强调。首页包含项目入口、规划步骤、公司介绍、案例占位与资料搜索；导航适配手机屏幕，支持键盘操作与减少动态效果的系统偏好。
+
+- **品牌、公司介绍、案例占位、收件邮箱**：统一编辑 `content/site.ts`。当前品牌名称「移民参考」为暂用名称，公司介绍与案例均明确标注待更新。
+- **字体**：使用系统字体，无需在开发或构建时下载 Google Fonts。
+- **项目资料**：仍从 `content/projects/` 读取。国家代码与中文名称均可搜索；表格支持 GFM。原有政策正文、来源与核对日期保持原样，本次只调整展示。
+- **规划准备**：表单仅在当前页面生成可保存的文本摘要，不会发送或存入服务器。未设置 `contactEmail` 时不会显示发送入口；设置后可打开有真实收件地址的邮件草稿，由访客自行发送。打开草稿不等于提交成功。
+- **外观**：当前统一使用浅色主题，不随系统自动切换深色。
+
+## 验证
+
+```bash
+npm ci
+npm run lint
+npm run build
+```
+
+`npm run build` 会同时检查 TypeScript，并静态导出所有页面到 `out/`。
+
+依赖已升级至 Next.js 15、React 19 与 next-mdx-remote 6。`package.json` 的覆盖规则将 PostCSS 统一到修复版本，并修复旧版 ESLint 引入的 brace-expansion；升级这些依赖时应同步复查覆盖规则。可运行 `npm audit` 复查安全报告。ESLint 8 仍可能显示停止维护提示。
+
 ## 技术栈
 
-- **Next.js 14** App Router + TypeScript + Tailwind CSS
+- **Next.js 15** App Router + TypeScript + Tailwind CSS
 - **内容**：MDX/Markdown 放在 `content/`，Git 版本管理
 - **静态导出**：`output: 'export'`，无需 Node 运行时
 - **站内搜索**：项目列表页与首页搜索框，基于本地数据筛选（无后端）
@@ -14,8 +36,8 @@
 ```
 immigration-reference/
 ├── app/
-│   ├── layout.tsx          # 全局布局、导航、字体
-│   ├── page.tsx            # 首页：国家入口、热门项目、搜索框
+│   ├── layout.tsx          # 全局布局、导航、系统字体
+│   ├── page.tsx            # 首页：项目入口、规划步骤、公司与案例占位、搜索
 │   ├── globals.css
 │   ├── projects/
 │   │   ├── page.tsx        # 项目列表（国家/标签筛选 + 搜索）
@@ -25,7 +47,7 @@ immigration-reference/
 │   ├── faq/
 │   │   └── page.tsx        # 常见问题（读取 content/faq.json）
 │   └── assessment/
-│       └── page.tsx        # 免费评估表单（提交用 mailto）
+│       └── page.tsx        # 规划准备（本地生成摘要，可配置邮件草稿入口）
 ├── components/
 │   ├── Callout.tsx         # 提示框（info/warning/danger/tip）
 │   ├── Warning.tsx         # 注意框
@@ -101,14 +123,16 @@ npm run build
 
 | 路径 | 说明 |
 |------|------|
-| `/` | 首页：国家入口、热门项目、搜索 |
+| `/` | 首页：项目入口、规划步骤、公司与案例占位、搜索 |
 | `/projects` | 项目列表，支持 ?country= & ?tag= & ?q= 筛选 |
 | `/projects/[slug]` | 项目详情（MDX + TOC + 免责声明） |
 | `/faq` | 常见问题（content/faq.json） |
-| `/assessment` | 免费评估表单（mailto 提交） |
+| `/assessment` | 规划准备：本地生成并保存咨询摘要 |
 
 ## 维护说明
 
 - **新增项目**：在 `content/projects/` 下新增 `xxx.mdx`，按 frontmatter 与模块书写即可，构建后自动出现在列表与详情。
 - **修改 FAQ**：编辑 `content/faq.json`。
+- **更换品牌与公司资料**：编辑 `content/site.ts`。
+- **样式**：全局视觉样式位于 `app/globals.css`。
 - **不包含**：SEO 优化、RSS、sitemap、新闻站功能；如需可后续自行扩展。

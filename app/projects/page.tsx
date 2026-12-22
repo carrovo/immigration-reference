@@ -1,25 +1,26 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getProjects, getCountries, getProgramTags } from '@/lib/content';
 import { ProjectListClient } from './ProjectListClient';
 
-export default function ProjectsPage() {
-  const projects = getProjects();
-  const countries = getCountries();
-  const programTags = getProgramTags();
+export const metadata: Metadata = {
+  title: '项目资料',
+  description: '按国家与关键词查阅移民项目参考资料。',
+};
 
+export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 md:py-8">
-      <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100 mb-2">
-        项目列表
-      </h1>
-      <p className="text-stone-600 dark:text-stone-400 mb-6">
-        按国家与项目标签筛选，点击进入详情。
-      </p>
-      <Suspense fallback={<div className="text-stone-500">加载中…</div>}>
+    <div className="page-shell">
+      <div className="page-intro">
+        <p className="eyebrow">FIND YOUR DIRECTION</p>
+        <h1>先了解，再选择。</h1>
+        <p>按国家、项目或关键词，找到你想了解的方向。</p>
+      </div>
+      <Suspense fallback={<p role="status">正在载入项目资料…</p>}>
         <ProjectListClient
-        initialProjects={projects}
-        countries={countries}
-        programTags={programTags}
+          initialProjects={getProjects()}
+          countries={getCountries()}
+          programTags={getProgramTags()}
         />
       </Suspense>
     </div>

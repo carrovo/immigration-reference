@@ -1,75 +1,199 @@
 import Link from 'next/link';
-import { getProjects, getCountries } from '@/lib/content';
+import { getProjects } from '@/lib/content';
 import { SearchBox } from '@/components/SearchBox';
+import { siteContent } from '@/content/site';
+
+const countries: Record<string, string> = { US: '美国', CA: '加拿大' };
+const labels: Record<string, { name: string; subtitle: string }> = {
+  'us-eb1a': { name: 'EB-1A', subtitle: '杰出人才移民' },
+  'us-eb2-niw': { name: 'EB-2 NIW', subtitle: '国家利益豁免' },
+  'ca-express-entry': { name: 'Express Entry', subtitle: '加拿大快速通道' },
+};
 
 export default function HomePage() {
   const projects = getProjects();
-  const countries = getCountries();
-  const popular = projects.slice(0, 6);
-
+  const featured = ['us-eb1a', 'us-eb2-niw', 'ca-express-entry'].flatMap((slug) =>
+    projects.filter((p) => p.slug === slug),
+  );
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 md:py-12">
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100 mb-2">
-        移民项目资料库
-      </h1>
-      <p className="text-stone-600 dark:text-stone-400 mb-8">
-        按国家与项目查阅资料，供延伸阅读与客户参考。
-      </p>
-
-      <SearchBox
-        placeholder="搜索项目名称、国家、标签…"
-        className="mb-10 max-w-xl"
-      />
-
-      <section className="mb-10">
-        <h2 className="text-xl font-semibold text-stone-800 dark:text-stone-200 mb-4">
-          按国家进入
-        </h2>
-        <div className="flex flex-wrap gap-3">
-          {countries.map((c) => (
-            <Link
-              key={c}
-              href={`/projects?country=${encodeURIComponent(c)}`}
-              className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800/50 px-5 py-3 font-medium text-stone-800 dark:text-stone-200 hover:border-teal-400 dark:hover:border-teal-600 hover:bg-teal-50/50 dark:hover:bg-stone-800 transition-colors"
-            >
-              {c}
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-xl font-semibold text-stone-800 dark:text-stone-200 mb-4">
-          热门项目
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {popular.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/projects/${p.slug}`}
-              className="block rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800/50 p-4 hover:border-teal-400 dark:hover:border-teal-600 transition-colors"
-            >
-              <span className="text-sm font-medium text-teal-600 dark:text-teal-400">
-                {p.country} · {p.programTags.join(' / ')}
-              </span>
-              <h3 className="mt-1 font-semibold text-stone-900 dark:text-stone-100">
-                {p.title}
-              </h3>
-              <p className="mt-1 text-sm text-stone-600 dark:text-stone-400 line-clamp-2">
-                {p.summary}
-              </p>
-            </Link>
-          ))}
-        </div>
-        <div className="mt-4">
-          <Link
-            href="/projects"
-            className="text-teal-600 dark:text-teal-400 font-medium hover:underline"
-          >
-            查看全部项目 →
+    <>
+      <section className="hero container" aria-labelledby="hero-title">
+        <p className="eyebrow">A CLEARER PATH FORWARD</p>
+        <h1 id="hero-title">
+          看见更多可能。
+          <br />
+          <span>从清晰的规划开始。</span>
+        </h1>
+        <p className="hero-description">
+          从了解项目，到找到适合自己的方向。
+          <br className="desktop-break" />
+          让复杂的信息，成为有条理的下一步。
+        </p>
+        <div className="hero-actions">
+          <Link href="/projects" className="button button-primary">
+            探索移民项目 <span aria-hidden="true">↗</span>
+          </Link>
+          <Link href="/assessment" className="text-link">
+            开始规划准备 <span aria-hidden="true">→</span>
           </Link>
         </div>
+        <div className="hero-index">
+          <span>了解项目</span>
+          <i aria-hidden="true" />
+          <span>梳理背景</span>
+          <i aria-hidden="true" />
+          <span>准备下一步</span>
+        </div>
       </section>
-    </div>
+      <section className="section section-soft" aria-labelledby="programs-title">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">EXPLORE THE POSSIBILITIES</p>
+              <h2 id="programs-title">不同路径，同样值得了解。</h2>
+            </div>
+            <Link href="/projects" className="text-link">
+              全部项目 <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="program-grid">
+            {featured.map((project, i) => {
+              const label = labels[project.slug];
+              return (
+                <Link
+                  key={project.slug}
+                  href={`/projects/${project.slug}`}
+                  className={`program-card program-${project.country.toLowerCase()}`}
+                >
+                  <div className="card-top">
+                    <span>{countries[project.country] ?? project.country}</span>
+                    <span className="card-index">0{i + 1}</span>
+                  </div>
+                  <div className="program-wordmark" aria-hidden="true">
+                    {project.country}
+                    <span>↗</span>
+                  </div>
+                  <div className="program-copy">
+                    <h3>{label?.name ?? project.title}</h3>
+                    <p className="program-subtitle">{label?.subtitle ?? project.programTags[0]}</p>
+                    <p className="program-summary">{project.summary}</p>
+                  </div>
+                  <div className="card-bottom">
+                    <span>了解项目</span>
+                    <span className="circle-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+          <p className="section-note">
+            项目介绍为参考资料，请结合各项目标注的核对日期与官方信息阅读。
+          </p>
+        </div>
+      </section>
+      <section className="section container approach" aria-labelledby="approach-title">
+        <div>
+          <p className="eyebrow">ONE STEP AT A TIME</p>
+          <h2 id="approach-title">
+            把复杂的选择，
+            <br />
+            拆成清晰的步骤。
+          </h2>
+          <p className="section-description">
+            不必急于决定。先了解，再比较，
+            <br />
+            让每一步都有自己的依据。
+          </p>
+        </div>
+        <ol className="step-list">
+          {[
+            ['01', '了解可选方向', '按国家与项目浏览资料，了解不同路径的基本要求。'],
+            ['02', '梳理个人背景', '整理教育、工作与个人目标，形成自己的规划起点。'],
+            ['03', '准备进一步沟通', '带着问题和背景摘要，与专业人士讨论下一步。'],
+          ].map(([number, title, description]) => (
+            <li key={number}>
+              <span className="step-number">{number}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section id="about" className="section section-soft" aria-labelledby="about-title">
+        <div className="container about-grid">
+          <div className="about-art" aria-hidden="true">
+            <div className="about-orbit orbit-one" />
+            <div className="about-orbit orbit-two" />
+            <div className="about-orbit orbit-three" />
+            <span>
+              更远的视野。
+              <br />
+              <b>更近的了解。</b>
+            </span>
+            <small>OUR STORY, COMING SOON</small>
+          </div>
+          <div className="about-copy">
+            <p className="eyebrow">ABOUT US</p>
+            <h2 id="about-title" className="preserve-lines">
+              {siteContent.about.title}
+            </h2>
+            <p className="section-description">{siteContent.about.description}</p>
+            <span className="placeholder-label">
+              <span aria-hidden="true" />
+              公司介绍 · 即将更新
+            </span>
+          </div>
+        </div>
+      </section>
+      <section id="stories" className="section container" aria-labelledby="stories-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">INDIVIDUAL JOURNEYS</p>
+            <h2 id="stories-title">每一段经历，都有自己的路径。</h2>
+          </div>
+          <span className="quiet-label">案例筹备中</span>
+        </div>
+        <div className="case-grid">
+          {siteContent.cases.map((item) => (
+            <article className="case-card" key={item.number}>
+              <span className="case-number" aria-hidden="true">
+                {item.number}
+              </span>
+              <div>
+                <span className="quiet-label">案例内容待更新</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="resource-section section-soft" aria-labelledby="resource-title">
+        <div className="container resource-inner">
+          <div>
+            <p className="eyebrow">FIND YOUR STARTING POINT</p>
+            <h2 id="resource-title">
+              有一个方向，
+              <br />
+              就从这里开始。
+            </h2>
+            <p className="section-description">搜索项目名称、国家代码或关键词。</p>
+          </div>
+          <div className="resource-search">
+            <SearchBox placeholder="试试 EB1A、NIW、加拿大…" />
+            <p>
+              也可以先看看{' '}
+              <Link href="/faq" className="text-link">
+                常见问题 <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

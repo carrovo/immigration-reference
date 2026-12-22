@@ -1,133 +1,170 @@
 'use client';
 
 import { useState } from 'react';
-
-type SubmitMode = 'mailto' | 'json';
-
-const DISCLAIMER =
-  '本评估仅用于初步了解，不构成服务承诺。我们会尽快通过您留下的联系方式与您沟通。';
+import { siteContent } from '@/content/site';
 
 export default function AssessmentPage() {
   const [name, setName] = useState('');
-  const [wechat, setWechat] = useState('');
+  const [contact, setContact] = useState('');
   const [country, setCountry] = useState('');
   const [program, setProgram] = useState('');
   const [background, setBackground] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [summary, setSummary] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const payload = {
-      name,
-      wechat,
-      country,
-      program,
-      background,
-      submittedAt: new Date().toISOString(),
-    };
-
-    // 使用 mailto 方式：打开本地邮件客户端
-    const subject = encodeURIComponent(`【移民评估】${name} - ${country} ${program}`);
-    const body = encodeURIComponent(
-      `姓名：${name}\n微信：${wechat}\n意向国家：${country}\n意向项目：${program}\n背景简述：\n${background}\n\n---\n提交时间：${payload.submittedAt}`
+  function downloadSummary() {
+    const url = URL.createObjectURL(
+      new Blob(['\uFEFF', summary], { type: 'text/plain;charset=utf-8' }),
     );
-    window.location.href = `mailto:?subject=${subject}&body=${body}`;
-
-    setSubmitted(true);
-  };
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '咨询准备摘要.txt';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-6 md:py-8">
-      <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-100 mb-2">
-        免费评估
-      </h1>
-      <p className="text-stone-600 dark:text-stone-400 mb-6 text-sm">
-        {DISCLAIMER}
-      </p>
-
-      {submitted ? (
-        <div className="rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 p-4 text-teal-800 dark:text-teal-200">
-          <p className="font-medium">已提交</p>
-          <p className="text-sm mt-1">
-            若已配置邮件客户端，将自动打开写信界面，请发送邮件即可。我们收到后会尽快与您联系。
-          </p>
+    <div className="page-shell assessment-grid">
+      <div>
+        <div className="page-intro">
+          <p className="eyebrow">YOUR NEXT CHAPTER</p>
+          <h1>
+            下一程，
+            <br />
+            从了解自己开始。
+          </h1>
+          <p>简单梳理背景与目标，为进一步沟通做好准备。</p>
         </div>
+        <ol className="step-list">
+          <li>
+            <span className="step-number">01</span>
+            <div>
+              <h3>留下你的想法</h3>
+              <p>整理目标国家与个人背景。</p>
+            </div>
+          </li>
+          <li>
+            <span className="step-number">02</span>
+            <div>
+              <h3>生成准备摘要</h3>
+              <p>保存一份便于后续沟通的背景记录。</p>
+            </div>
+          </li>
+        </ol>
+        <p className="assessment-note">
+          填写内容仅用于在当前页面生成摘要，不会自动发送或保存至服务器。本页面不构成资格评估、法律意见或服务承诺。
+        </p>
+      </div>
+      {summary ? (
+        <section className="summary-card" aria-labelledby="summary-title">
+          <h2 id="summary-title" tabIndex={-1} ref={(node) => node?.focus()}>
+            咨询摘要已生成
+          </h2>
+          <p role="status">
+            {siteContent.contactEmail
+              ? '您可以保存摘要，或打开邮件草稿后自行确认发送。'
+              : '咨询通道筹备中。您可以先保存摘要，待联系方式公布后再发送。'}
+          </p>
+          <pre>{summary}</pre>
+          <div className="summary-actions">
+            <button type="button" className="button button-primary" onClick={downloadSummary}>
+              保存摘要 ↓
+            </button>
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => setSummary('')}
+            >
+              返回修改
+            </button>
+          </div>
+          {siteContent.contactEmail && (
+            <p>
+              <a
+                className="text-link"
+                href={`mailto:${siteContent.contactEmail}?subject=${encodeURIComponent(`咨询准备 - ${name}`)}&body=${encodeURIComponent(summary)}`}
+              >
+                打开邮件草稿 →
+              </a>
+            </p>
+          )}
+        </section>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          className="assessment-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSummary(
+              `姓名：${name.trim()}\n联系方式：${contact.trim() || '未填写'}\n意向国家：${country.trim()}\n意向项目：${program.trim() || '尚未确定'}\n\n背景与目标：\n${background.trim()}`,
+            );
+          }}
+        >
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-              姓名 *
+            <label htmlFor="name">
+              如何称呼你 <span aria-hidden="true">*</span>
             </label>
             <input
               id="name"
-              type="text"
+              autoComplete="name"
               required
+              maxLength={80}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2 text-stone-800 dark:text-stone-200"
+              placeholder="你的姓名或称呼"
             />
           </div>
           <div>
-            <label htmlFor="wechat" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-              微信号 *
-            </label>
+            <label htmlFor="contact">联系方式（选填）</label>
             <input
-              id="wechat"
-              type="text"
-              required
-              value={wechat}
-              onChange={(e) => setWechat(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2 text-stone-800 dark:text-stone-200"
+              id="contact"
+              maxLength={120}
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+              placeholder="微信或电子邮箱"
             />
           </div>
           <div>
-            <label htmlFor="country" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-              意向国家 *
+            <label htmlFor="country">
+              意向国家 <span aria-hidden="true">*</span>
             </label>
             <input
               id="country"
-              type="text"
               required
+              maxLength={100}
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              placeholder="如：美国、加拿大、澳大利亚"
-              className="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2 text-stone-800 dark:text-stone-200 placeholder:text-stone-400"
+              placeholder="如：美国、加拿大，或尚未确定"
             />
           </div>
           <div>
-            <label htmlFor="program" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-              意向项目 *
-            </label>
+            <label htmlFor="program">意向项目（选填）</label>
             <input
               id="program"
-              type="text"
-              required
+              maxLength={120}
               value={program}
               onChange={(e) => setProgram(e.target.value)}
-              placeholder="如：EB1A、EE、189"
-              className="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2 text-stone-800 dark:text-stone-200 placeholder:text-stone-400"
+              placeholder="如：EB1A、NIW，或尚未确定"
             />
           </div>
           <div>
-            <label htmlFor="background" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-              背景简述 *
+            <label htmlFor="background">
+              背景与目标 <span aria-hidden="true">*</span>
             </label>
             <textarea
               id="background"
               required
-              rows={4}
+              rows={5}
+              maxLength={4000}
               value={background}
               onChange={(e) => setBackground(e.target.value)}
-              placeholder="学历、工作经历、语言成绩、家庭情况等"
-              className="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2 text-stone-800 dark:text-stone-200 placeholder:text-stone-400 resize-y"
+              placeholder="简单介绍教育、工作经历，以及你希望实现的目标。请勿填写证件号码等敏感信息。"
             />
           </div>
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-teal-600 py-3 font-medium text-white hover:bg-teal-700"
-          >
-            提交评估
+          <button type="submit" className="button button-primary">
+            生成咨询摘要 <span aria-hidden="true">→</span>
           </button>
+          <p className="form-note">标有 * 的项目为必填。摘要生成后可自行保存，信息不会自动提交。</p>
         </form>
       )}
     </div>
