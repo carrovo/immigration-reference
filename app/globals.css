@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #fafaf9;
+  --color-surface: #ffffff;
+  --color-border: #e7e5e4;
+  --color-text: #1c1917;
+  --color-muted: #57534e;
+  --color-accent: #0f766e;
+  --color-callout-info: #e0f2fe;
+  --color-callout-warn: #fef3c7;
+  --color-callout-danger: #fee2e2;
+  --max-prose: 65ch;
+  --line-height-read: 1.75;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1c1917;
+    --color-surface: #292524;
+    --color-border: #44403c;
+    --color-text: #fafaf9;
+    --color-muted: #a8a29e;
+    --color-accent: #2dd4bf;
+    --color-callout-info: #1e3a5f;
+    --color-callout-warn: #422006;
+    --color-callout-danger: #450a0a;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-noto-sans-sc), system-ui, sans-serif;
+  line-height: var(--line-height-read);
+}
+
+/* 阅读区域宽度与行距 */
+.prose-zone {
+  max-width: var(--max-prose);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.prose-zone h1,
+.prose-zone h2,
+.prose-zone h3 {
+  scroll-margin-top: 5rem;
+}
+
+.prose-zone h2 {
+  @apply mt-8 mb-3 text-xl font-semibold border-b border-stone-300 dark:border-stone-600 pb-1;
+}
+
+.prose-zone h3 {
+  @apply mt-6 mb-2 text-lg font-semibold;
+}
+
+.prose-zone p {
+  @apply mb-4;
+}
+
+.prose-zone ul,
+.prose-zone ol {
+  @apply mb-4 pl-6;
+}
+
+.prose-zone table {
+  @apply w-full border-collapse mb-4 text-sm;
+}
+
+.prose-zone th,
+.prose-zone td {
+  @apply border border-stone-300 dark:border-stone-600 px-3 py-2 text-left;
+}
+
+.prose-zone th {
+  @apply bg-stone-100 dark:bg-stone-700 font-medium;
+}
+
+.prose-zone a {
+  @apply text-teal-700 dark:text-teal-400 underline underline-offset-2;
+}
+
+.prose-zone blockquote {
+  @apply border-l-4 border-stone-400 dark:border-stone-500 pl-4 my-4 italic text-stone-600 dark:text-stone-400;
+}
