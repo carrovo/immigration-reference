@@ -4,7 +4,7 @@ import { getProjects, getCountries, getProgramTags } from '@/lib/content';
 import { ProjectListClient } from './ProjectListClient';
 
 export const metadata: Metadata = {
-  title: '项目资料',
+  title: '移民项目',
   description: '按国家与关键词查阅移民项目参考资料。',
 };
 

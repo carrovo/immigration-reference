@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { siteContent } from '@/content/site';
 
 export default function AssessmentPage() {
@@ -55,6 +56,7 @@ export default function AssessmentPage() {
         <p className="assessment-note">
           填写内容仅用于在当前页面生成摘要，不会自动发送或保存至服务器。本页面不构成资格评估、法律意见或服务承诺。
         </p>
+        <p className="section-description"><Link href="/contact" className="text-link">也可以直接通过微信或邮箱联系佳鼎 →</Link></p>
       </div>
       {summary ? (
         <section className="summary-card" aria-labelledby="summary-title">
@@ -71,6 +73,7 @@ export default function AssessmentPage() {
             <button type="button" className="button button-primary" onClick={downloadSummary}>
               保存摘要 ↓
             </button>
+            <Link className="button button-secondary" href="/contact">微信联系顾问</Link>
             <button
               type="button"
               className="button button-secondary"

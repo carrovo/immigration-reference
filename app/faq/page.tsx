@@ -41,8 +41,8 @@ export default function FAQPage() {
       </div>
       <p className="section-description">
         想进一步了解？
-        <Link href="/projects" className="text-link">
-          浏览项目资料 <span aria-hidden="true">→</span>
+        <Link href="/contact" className="text-link">
+          通过微信或邮箱联系佳鼎 <span aria-hidden="true">→</span>
         </Link>
       </p>
     </div>

@@ -25,16 +25,16 @@ export default function HomePage() {
           <span>从清晰的规划开始。</span>
         </h1>
         <p className="hero-description">
-          从了解项目，到找到适合自己的方向。
+          佳鼎出国咨询，陪伴个人与家庭规划海外生活。
           <br className="desktop-break" />
-          让复杂的信息，成为有条理的下一步。
+          从移民、签证到子女教育与登陆安家，从你的需求出发。
         </p>
         <div className="hero-actions">
           <Link href="/projects" className="button button-primary">
             探索移民项目 <span aria-hidden="true">↗</span>
           </Link>
-          <Link href="/assessment" className="text-link">
-            开始规划准备 <span aria-hidden="true">→</span>
+          <Link href="/contact" className="text-link">
+            微信与邮箱咨询 <span aria-hidden="true">→</span>
           </Link>
         </div>
         <div className="hero-index">
@@ -45,12 +45,32 @@ export default function HomePage() {
           <span>准备下一步</span>
         </div>
       </section>
+      <section className="section container" aria-labelledby="services-title">
+        <div className="section-heading">
+          <div><p className="eyebrow">OUR SERVICES</p><h2 id="services-title">从身份规划，到海外生活。</h2></div>
+          <Link href="/contact" className="text-link">聊聊你的需求 →</Link>
+        </div>
+        <div className="service-grid">
+          {siteContent.services.map((service, index) => (
+            <article className="service-item" key={service.title}>
+              <span className="step-number" aria-hidden="true">0{index + 1}</span>
+              <h3>{service.title}</h3><p>{service.description}</p>
+            </article>
+          ))}
+        </div>
+        <div className="destination-overview">
+          <h3>主营国家与地区</h3>
+          <p>美国、加拿大、澳新、英国、欧洲及亚洲多个目的地的移民与签证咨询。</p>
+          <ul>{siteContent.destinations.map(destination => <li key={destination}>{destination}</li>)}</ul>
+          <p className="section-note">欧洲方向涵盖希腊、葡萄牙、西班牙、塞浦路斯、马耳他等。具体项目与办理范围，请向顾问咨询。</p>
+        </div>
+      </section>
       <section className="section section-soft" aria-labelledby="programs-title">
         <div className="container">
           <div className="section-heading">
             <div>
               <p className="eyebrow">EXPLORE THE POSSIBILITIES</p>
-              <h2 id="programs-title">不同路径，同样值得了解。</h2>
+              <h2 id="programs-title">热门项目，先从这里了解。</h2>
             </div>
             <Link href="/projects" className="text-link">
               全部项目 <span aria-hidden="true">→</span>
@@ -89,7 +109,7 @@ export default function HomePage() {
             })}
           </div>
           <p className="section-note">
-            项目介绍为参考资料，请结合各项目标注的核对日期与官方信息阅读。
+            以下为已整理的项目参考资料。更多国家与项目可通过微信或邮箱咨询，请结合各项目核对日期与官方信息阅读。
           </p>
         </div>
       </section>
@@ -111,7 +131,7 @@ export default function HomePage() {
           {[
             ['01', '了解可选方向', '按国家与项目浏览资料，了解不同路径的基本要求。'],
             ['02', '梳理个人背景', '整理教育、工作与个人目标，形成自己的规划起点。'],
-            ['03', '准备进一步沟通', '带着问题和背景摘要，与专业人士讨论下一步。'],
+            ['03', '与佳鼎顾问沟通', '通过微信或邮箱交流背景与目标，一起讨论下一步。'],
           ].map(([number, title, description]) => (
             <li key={number}>
               <span className="step-number">{number}</span>
@@ -134,7 +154,7 @@ export default function HomePage() {
               <br />
               <b>更近的了解。</b>
             </span>
-            <small>OUR STORY, COMING SOON</small>
+            <small>JARDINS · KUNMING</small>
           </div>
           <div className="about-copy">
             <p className="eyebrow">ABOUT US</p>
@@ -142,10 +162,8 @@ export default function HomePage() {
               {siteContent.about.title}
             </h2>
             <p className="section-description">{siteContent.about.description}</p>
-            <span className="placeholder-label">
-              <span aria-hidden="true" />
-              公司介绍 · 即将更新
-            </span>
+            <p className="about-values">专业 · 诚信 · 贴心服务</p>
+            <Link href="/contact" className="text-link">认识佳鼎，从一次沟通开始 →</Link>
           </div>
         </div>
       </section>
@@ -192,6 +210,15 @@ export default function HomePage() {
               </Link>
             </p>
           </div>
+        </div>
+      </section>
+      <section className="section container home-contact" aria-labelledby="contact-title">
+        <p className="eyebrow">CONTACT JIADING</p>
+        <h2 id="contact-title">把你的计划，和我们聊聊。</h2>
+        <p className="section-description">微信交流初步想法，邮件沟通详细背景。佳鼎陪你梳理下一步。</p>
+        <div className="hero-actions">
+          <Link href="/contact" className="button button-primary">微信咨询 ↗</Link>
+          <a href={`mailto:${siteContent.contactEmail}`} className="text-link">{siteContent.contactEmail} ↗</a>
         </div>
       </section>
     </>

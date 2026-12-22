@@ -7,7 +7,7 @@ import { BrandMark } from './BrandMark';
 import { siteContent } from '@/content/site';
 
 const links = [
-  { href: '/projects', label: '项目资料' },
+  { href: '/projects', label: '移民项目' },
   { href: '/#about', label: '关于我们' },
   { href: '/#stories', label: '项目案例' },
   { href: '/faq', label: '常见问题' },
@@ -26,7 +26,6 @@ export function SiteHeader() {
           aria-label={`${siteContent.name}，首页`}
         >
           <BrandMark />
-          <span>{siteContent.name}</span>
         </Link>
         <button
           className="menu-toggle"
@@ -54,8 +53,8 @@ export function SiteHeader() {
               {label}
             </Link>
           ))}
-          <Link href="/assessment" className="nav-cta" onClick={() => setOpen(false)}>
-            开始规划 <span aria-hidden="true">↗</span>
+          <Link href="/contact" className="nav-cta" onClick={() => setOpen(false)}>
+            联系我们 <span aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>
