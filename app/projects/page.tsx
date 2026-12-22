@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Image from 'next/image';
 import { Suspense } from 'react';
-import { getProjects, getCountries, getProgramTags } from '@/lib/content';
+import { getProjects, getCountries } from '@/lib/content';
 import { ProjectListClient } from './ProjectListClient';
-import { countryName } from '@/lib/countries';
+import { destinationFor } from '@/lib/project-presentation';
 
 export const metadata: Metadata = {
   title: '移民项目',
@@ -14,22 +14,23 @@ export default function ProjectsPage() {
   const projects = getProjects();
   const countries = getCountries();
   return (
-    <div className="page-shell">
-      <div className="page-intro">
-        <p className="eyebrow">FIND YOUR DIRECTION</p>
-        <h1>先了解，再选择。</h1>
-        <p>从人才与技术移民，到投资与居留路径。先看项目定位，再比较要求与准备事项。</p>
-      </div>
-      <nav className="project-browse" aria-label="按目的地浏览项目">
-        <Link href="/projects">全部项目</Link>
-        {countries.map(country => <Link key={country} href={`/projects?country=${country}`}>{countryName(country)}</Link>)}
-      </nav>
-      <p className="project-reading-note">每篇资料包含项目定位、核心要求、申请流程、咨询准备和官方来源。居留许可、人才签证与永久居民申请的身份性质不同，请结合个人目标比较。</p>
+    <div className="project-discovery container">
+      <section className="discovery-hero" aria-labelledby="discovery-title">
+        <div className="discovery-hero-copy">
+          <p className="eyebrow">EXPLORE YOUR NEXT CHAPTER</p>
+          <h1 id="discovery-title">下一程，<br /><span>有不止一种可能。</span></h1>
+          <p>从你向往的目的地出发。<br />了解不同路径，为生活的下一步找到方向。</p>
+          <div className="discovery-stats"><span><b>{countries.length}</b> 个目的地</span><i aria-hidden="true" /><span><b>{projects.length}</b> 条项目路径</span></div>
+        </div>
+        <figure className="discovery-hero-image">
+          <Image src={destinationFor('AU').image} alt="悉尼港目的地氛围示意" fill sizes="(max-width: 760px) 100vw, 50vw" priority unoptimized />
+          <figcaption><span>看见远方，也看清每一步。</span><small>DESTINATION INSPIRATION</small></figcaption>
+        </figure>
+      </section>
       <Suspense fallback={<p role="status">正在载入项目资料…</p>}>
         <ProjectListClient
           initialProjects={projects}
           countries={countries}
-          programTags={getProgramTags()}
         />
       </Suspense>
     </div>
