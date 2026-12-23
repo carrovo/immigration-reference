@@ -6,10 +6,11 @@ import { getProjects } from '@/lib/content';
 import { SearchBox } from '@/components/SearchBox';
 import { siteContent } from '@/content/site';
 import { countryName } from '@/lib/countries';
+import { DestinationCarousel } from '@/components/DestinationCarousel';
 
 const countries: Record<string, string> = { US: '美国', CA: '加拿大' };
 const serviceImages = [
-  { src: '/images/lifestyle/career.webp', alt: '专业人士交流学习的氛围示意', label: 'TALENT & OPPORTUNITY', href: '/projects' },
+  { src: '/images/lifestyle/technical.webp', alt: '工程师在实验室开展研发的职业场景示意', label: 'TALENT & OPPORTUNITY', href: '/projects' },
   { src: '/images/destinations/gr.webp', alt: '希腊岛屿生活风景示意', label: 'A WORLD OF POSSIBILITIES', href: '/projects?type=investment' },
   { src: '/images/lifestyle/family.webp', alt: '一家人在滨水公园散步的生活示意', label: 'CLOSER TOGETHER', href: '/contact' },
   { src: '/images/lifestyle/education.webp', alt: '孩子们在老师引导下阅读的教育场景示意', label: 'ROOM TO GROW', href: '/contact' },
@@ -51,11 +52,7 @@ export default function HomePage() {
         </div>
         <div className="home-hero-signature"><span aria-hidden="true" /> 昆明 · 美国 <i /> 从家庭需求，到海外日常</div>
         </div>
-        <figure className="home-hero-visual">
-          <Image src="/images/lifestyle/family.webp" alt="一家三口在滨水公园散步的生活氛围示意" fill sizes="(max-width: 760px) 100vw, 560px" priority unoptimized />
-          <figcaption><small>FOR THE LIFE YOU IMAGINE</small><span>更好的下一程，<br />是生活的每一天。</span></figcaption>
-          <span className="home-photo-marker" aria-hidden="true">↗</span>
-        </figure>
+        <DestinationCarousel />
         <div className="hero-index">
           <span>了解项目</span>
           <i aria-hidden="true" />

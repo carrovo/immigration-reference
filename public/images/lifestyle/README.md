@@ -1,5 +1,13 @@
 # 主页人文配图
 
+## technical（服务模块去重补图）
+
+项目路径：`public/images/lifestyle/technical.webp`
+
+内置 image_gen 生成，完整提示词：
+
+Use case: photorealistic-natural. Asset type: technical talent immigration service card for a refined navy blue and warm orange website. Primary request: an East Asian female research engineer in her thirties wearing a navy lab coat working thoughtfully with a small precision robotics prototype at a clean modern engineering laboratory bench. Candid side view, realistic adult face and hands, one person, professional expertise rather than a meeting, no laptop discussion, no handshake. Airy contemporary laboratory, subtle warm orange detail on the robotic equipment, soft natural daylight, muted steel blue, cream and warm apricot palette, calm editorial photography, authentic skin and materials, uncluttered. Landscape 3:2, medium-wide composition with head and hands inside the central area, useful for a wide card crop. No text, logos, watermark, flags, readable screens, private data, invented real-client claims.
+
 使用内置 image_gen 工具生成（photorealistic-natural）。这些图片仅作为家庭生活、教育与职业发展的氛围示意，不代表真实客户、员工、合作学校或案例。网站页末已标注。PNG 原始输出保留于 Codex generated_images，项目内 WebP 仅进行格式压缩。
 
 ## family
