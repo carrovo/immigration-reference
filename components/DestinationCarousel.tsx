@@ -43,7 +43,7 @@ export function DestinationCarousel() {
       onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
       {destinationOrder.map((code, index) => {
         const destination = destinationFor(code);
-        return <Link key={code} href={`/projects?country=${code}`} className={`destination-slide${index === active ? ' is-active' : ''}`}
+        return <Link key={code} href={`/projects?country=${code}#project-results`} className={`destination-slide${index === active ? ' is-active' : ''}`}
           aria-label={`探索${countryName(code)}移民项目`} aria-hidden={index !== active} tabIndex={index === active ? 0 : -1}>
           <Image src={destination.image} alt="" fill sizes="(max-width: 760px) 100vw, 560px" priority={index === 0} unoptimized />
           <div className="destination-slide-copy"><small>{destination.english}</small><strong>{countryName(code)}</strong><span>看见向往的生活，探索你的下一程。</span><b>探索项目 <span aria-hidden="true">↗</span></b></div>

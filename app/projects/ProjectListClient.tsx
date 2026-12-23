@@ -21,6 +21,12 @@ export function ProjectListClient({ initialProjects, countries }: { initialProje
   const urlQuery = searchParams.get('q') ?? '';
   const [q, setQ] = useState(urlQuery);
   useEffect(() => { setQ(urlQuery); }, [urlQuery]);
+  // The filter UI mounts inside Suspense, so also resolve incoming anchors after mount.
+  useEffect(() => {
+    if (window.location.hash === '#project-results') {
+      document.getElementById('project-results')?.scrollIntoView({ block: 'start' });
+    }
+  }, [country]);
 
   function update(patch: Record<string, string>) {
     const params = new URLSearchParams(searchParams.toString());
@@ -65,7 +71,7 @@ export function ProjectListClient({ initialProjects, countries }: { initialProje
         </div>
       </section>
       <section className="project-explorer" aria-labelledby="project-results-title">
-        <div className="discovery-section-heading"><div><p className="eyebrow">FIND YOUR PATH</p><h2 id="project-results-title">从目标，找到你的路径。</h2></div><p className="explorer-count" role="status" aria-live="polite">{country ? `${countryName(country)} · ` : ''}{filtered.length} 个项目</p></div>
+        <div id="project-results" className="discovery-section-heading"><div><p className="eyebrow">FIND YOUR PATH</p><h2 id="project-results-title">从目标，找到你的路径。</h2></div><p className="explorer-count" role="status" aria-live="polite">{country ? `${countryName(country)} · ` : ''}{filtered.length} 个项目</p></div>
         <div className="explorer-toolbar">
           <div className="category-segments" role="group" aria-label="按申请方向筛选">
             {projectCategories.map(category => <button type="button" key={category.id} aria-pressed={type === category.id} onClick={() => update({ type: category.id, tag: '' })}>{category.label}</button>)}
