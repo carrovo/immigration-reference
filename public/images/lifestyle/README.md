@@ -33,4 +33,3 @@ Use case: photorealistic-natural. Asset type: education and children lifestyle i
 完整提示词：
 
 Use case: photorealistic-natural. Asset type: professional development lifestyle photograph for a premium immigration website. Primary request: two young adult professionals, an East Asian woman and a man, discussing a laptop at a table in a sunlit contemporary university innovation workspace, natural engaged conversation, not looking into camera. Windowed architectural background with greenery, tasteful and airy, no recognizable institution. Landscape 3:2, medium-wide balanced frame, central subjects for flexible crop, realistic hands and proportions. Natural editorial lifestyle photography, navy, soft blue, off-white and subtle warm terracotta orange accents, restrained sophisticated color grading, gentle daylight and authentic skin texture. No legible laptop screen, no text, logos, watermarks, suits with handshake, graduation caps, flags or visible private data.
-

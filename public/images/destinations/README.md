@@ -53,4 +53,3 @@ Use case: photorealistic-natural. Asset type: landscape destination cover for a 
 Use case: photorealistic-natural. Asset type: landscape destination cover for a refined Chinese immigration website. Scene: Santorini Greek island whitewashed houses with blue domes looking toward the Aegean Sea, warm apricot evening light. Editorial travel photography, naturally lit and physically plausible, understated navy blue with warm apricot highlights, quiet premium mood, clear legible landmark composition, wide landscape 3:2. No text, typography, logos, watermark, interface, flags in foreground or close-up people. Illustrative destination scenery only; not a company office, project site, or client evidence.
 
 资产：`public/images/destinations/gr.webp`
-
