@@ -4,6 +4,8 @@ type ServiceDetail = {
   english: string; image: string; imageAlt: string; headline: string; intro: string;
   needs: string[]; support: { title: string; text: string }[]; preparation: string[];
   questions: { question: string; answer: string }[];
+  subServices?: string[];
+  pathways?: { title: string; description: string; href: string; label: string }[];
   projectGroups: { title: string; description: string; slugs: string[] }[];
 };
 
@@ -120,5 +122,84 @@ const details: Record<string, ServiceDetail> = {
   },
 };
 
+// Separate the two immigration directions while preserving the original combined URL.
+details.skilled = {
+  ...details['skilled-talent'], english: 'SKILLS & NEW HORIZONS',
+  headline: '让职业经历，连接新的生活方向。',
+  intro: '从学历、语言、职业经历与目的地需求出发，了解技术类移民。先梳理个人背景与已有准备，再逐项了解不同国家和地区的申请路径。',
+  needs: ['希望结合学历、语言与职业经历了解技术类移民方向。', '正在比较加拿大、澳大利亚或新西兰等目的地。', '希望把职业发展、家庭目标与材料准备放在一起考虑。'],
+  support: [
+    { title: '梳理职业经历', text: '整理教育、任职经历、主要职责和已有职业资格。' },
+    { title: '了解技术类路径', text: '结合目的地偏好，分别阅读相关项目的定位与要求。' },
+    { title: '明确准备重点', text: '梳理语言、学历及职业相关证明，了解需要进一步确认的事项。' },
+    { title: '衔接家庭安排', text: '结合个人计划与家庭目标，讨论下一步咨询和准备顺序。' },
+  ],
+  preparation: ['教育背景、专业、岗位及主要工作职责。', '语言成绩、职业资格及技能评估情况（如有）。', '意向国家或地区与现阶段的材料准备情况。', '职业发展、居住与家庭安排的主要目标。'],
+  questions: [
+    { question: '技术移民与人才移民要一起考虑吗？', answer: '可以先了解两类方向，再结合自己的经历与目标比较。本页以技术类路径为重点，专业成果相关方向可进入人才移民页了解。' },
+    { question: '各目的地的准备要求是否一样？', answer: '不同路径关注的背景与证明可能不同，应分别查阅项目详情与官方信息，再确定具体准备方向。' },
+  ],
+  projectGroups: [details['skilled-talent'].projectGroups[0]],
+};
+details.talent = {
+  ...details['skilled-talent'], english: 'TALENT BEYOND BORDERS',
+  image: '/images/lifestyle/career.webp', imageAlt: '专业人士交流发展的职业场景示意',
+  headline: '让专业成果，打开更多可能。',
+  intro: '从专业成就、成果影响与未来发展计划出发，了解人才相关路径。先把自己的积累讲清楚，再区分不同项目的申请定位与证据重点。',
+  needs: ['在科研、技术、艺术、教育或商业等领域已有一定积累。', '希望梳理研究、作品、奖项或实际应用等专业成果。', '想了解人才相关路径，并比较不同目的地的身份性质与后续安排。'],
+  support: [
+    { title: '整理专业积累', text: '围绕教育、任职与代表性成果，形成清晰的背景概览。' },
+    { title: '梳理成果证据', text: '整理成果、评价、应用与影响等材料，明确待补充的信息。' },
+    { title: '比较人才路径', text: '区分职业移民、人才签证与入境计划，了解不同项目定位。' },
+    { title: '沟通发展目标', text: '结合专业计划和家庭安排，讨论进一步咨询与准备重点。' },
+  ],
+  preparation: ['个人简历与专业领域概述。', '代表性成果、奖项、作品或研究清单。', '成果应用、外部评价或影响的概括说明（如有）。', '未来专业计划、意向目的地及家庭目标。'],
+  questions: [
+    { question: '这里的人才路径都属于永久移民吗？', answer: '不是。相关资料涵盖职业移民、人才签证及入境计划，取得的身份和后续条件不同，需要分别阅读。' },
+    { question: '需要先有完整的成果材料吗？', answer: '可以先提供履历和代表性成果清单，再沟通哪些信息值得进一步整理。具体项目仍需结合个人情况与现行要求判断。' },
+  ],
+  projectGroups: [details['skilled-talent'].projectGroups[1]],
+};
+details['employer-sponsored'] = {
+  english: 'CAREERS & IMMIGRATION', image: '/images/destinations/ca.webp', imageAlt: '加拿大温哥华城市风景氛围示意',
+  headline: '从真实的职业机会，了解长期规划。',
+  intro: '雇主相关路径涉及申请人、岗位与雇主等多个方面。先说明工作机会与职业背景，再分别了解目的地的雇主要求、申请程序与身份性质，把工作安排和移民目标衔接起来。',
+  needs: ['已有海外雇主或工作机会，希望了解相关移民方向。', '计划内部调动或长期职业发展，想梳理雇主与个人分别需要确认的事项。', '希望比较雇主相关移民路径与临时工作许可之间的区别。'],
+  support: [
+    { title: '了解岗位与背景', text: '沟通真实工作机会、主要职责、职业经历与意向目的地。' },
+    { title: '梳理雇主安排', text: '整理雇主、聘用进展及相关资料，明确需要向雇主核对的问题。' },
+    { title: '比较身份路径', text: '区分临时工作安排与移民方向，逐项了解具体项目的定位。' },
+    { title: '明确协作步骤', text: '讨论申请人、雇主及相关专业人士需要分别确认的事项。' },
+  ],
+  preparation: ['个人简历、学历、职业资格与任职经历。', '意向岗位、工作职责与雇主基本信息（如有）。', '已有聘用、派遣或内部调动安排的进展。', '当前身份、意向目的地与长期居住及家庭目标。'],
+  questions: [
+    { question: '雇主担保与工作签证是一回事吗？', answer: '不能简单等同。工作许可、临时签证与移民申请的身份性质及程序可能不同，应按目的地与具体类别分别了解。' },
+    { question: '没有雇主，可以先咨询吗？', answer: '可以先梳理背景与目标；是否需要雇主、雇主与岗位应满足哪些条件，要按具体路径确认。本页不提供职位或雇主匹配承诺。' },
+  ], projectGroups: [],
+  pathways: [
+    { title: '美国 · EB-3 职业移民', description: '先了解雇主、长期岗位及劳工证等方面的要求与适用程序。', href: 'https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-third-preference-eb-3/', label: 'USCIS 官方介绍' },
+    { title: '加拿大 · 省提名方向', description: '各省类别及要求不同，涉及雇主或工作机会的方向需按省份具体核对；省提名并非全部要求雇主。', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html', label: 'IRCC 官方介绍' },
+    { title: '澳大利亚 · 雇主提名方向', description: '可从 Employer Nomination Scheme（186）官方页面了解雇主提名的具体类别与要求。', href: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186', label: '澳大利亚内政部官方介绍' },
+  ],
+};
+details.visas = {
+  english: 'STUDY · WORK · TRAVEL', image: '/images/destinations/nz.webp', imageAlt: '海外旅行目的地湖泊山地氛围示意',
+  headline: '学习、工作或旅行，从出行目的开始。',
+  intro: '把学生、工作与旅游签证集中到一个入口。先根据真实目的选择方向，再了解相应的资料准备与咨询事项。长期移民目标可同时在对应的移民服务板块进一步了解。',
+  needs: ['正在规划海外学习，希望了解学生签证。', '已有职业计划或工作安排，希望了解工作签证。', '计划海外旅行，希望梳理行程与旅游签证资料。'],
+  support: [
+    { title: '明确出行目的', text: '先区分学习、工作、旅行等需求，再讨论适合了解的类别。' },
+    { title: '梳理已有进展', text: '沟通学习申请、工作机会或行程安排目前进行到哪一步。' },
+    { title: '整理准备重点', text: '按具体方向整理背景、目的、时间安排与相关证明信息。' },
+    { title: '确认下一步', text: '结合目的地与个人情况，明确需要进一步核对的事项。' },
+  ],
+  preparation: ['真实出行目的、意向目的地与大致时间。', '当前学习、工作与家庭背景的概括说明。', '录取、工作机会或旅行计划的已有进展（如有）。', '现有身份、既往签证与最关心的问题。'],
+  questions: [
+    { question: '还没有确定应该了解哪类签证？', answer: '可以先说清楚出行目的与目前进展，再沟通需要进一步了解的方向，不必先自行套用类别。' },
+    { question: '有工作安排，就等于可以申请移民吗？', answer: '工作签证与移民路径应分别确认。若关注长期居住，可以同时了解雇主担保、技术移民或其他相关板块。' },
+  ], projectGroups: [], subServices: ['study', 'work', 'travel'],
+};
+
 export const services = siteContent.services.map(service => ({ ...service, ...details[service.slug] }));
+export const primaryServices = ['skilled', 'talent', 'employer-sponsored', 'investment', 'family', 'visas'].map(slug => services.find(service => service.slug === slug)!);
 export function getService(slug: string) { return services.find(service => service.slug === slug); }

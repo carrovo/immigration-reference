@@ -9,6 +9,10 @@ export const siteContent = {
   address: '云南省昆明市盘龙区东风东路36号建工大厦24层2402室',
   destinations: ['美国', '加拿大', '澳大利亚', '新西兰', '英国', '爱尔兰', '欧洲', '新加坡', '日本', '中国香港'],
   services: [
+    { slug: 'skilled', title: '技术移民', description: '从学历、语言与职业经历出发，了解技术类移民的准备方向。' },
+    { slug: 'talent', title: '人才移民', description: '围绕专业成果与发展计划，梳理人才类移民及相关人才路径。' },
+    { slug: 'employer-sponsored', title: '雇主担保', description: '结合真实岗位、雇主安排与个人背景，了解雇主相关移民路径。' },
+    { slug: 'visas', title: '签证服务', description: '学生、工作与旅游签证集中了解，按真实出行目的选择咨询方向。' },
     { slug: 'skilled-talent', title: '技术与人才移民', description: '结合教育、职业经历与专业背景，沟通技术及人才类移民方向。' },
     { slug: 'investment', title: '投资移民', description: '围绕家庭目标与个人情况，了解投资移民类别和申请准备事项。' },
     { slug: 'family', title: '家庭团聚', description: '就配偶、子女及父母团聚需求，沟通相应的申请类别与准备方向。' },

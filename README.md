@@ -170,9 +170,10 @@ npm run build
 - 图片为氛围示意，页面已注明不代表真实客户、团队或案例。案例仍为明确占位。
 - 首屏 `components/DestinationCarousel.tsx` 复用七个目的地图，每 5 秒轮换，图片链接到对应 `country` 筛选并通过 `#project-results` 直接定位到项目结果区域；支持目的地按钮、前后切换和暂停，悬停、键盘聚焦、页面隐藏及减少动态效果偏好下停止自动播放。六项服务使用六张独立图片，技术研发补图及提示词见人文素材目录。
 
-## 六项服务与咨询衔接
+## 移民服务与签证专区
 
-- 首页六项服务分别进入 `/services/skilled-talent`、`/services/investment`、`/services/family`、`/services/study`、`/services/work`、`/services/travel`，通过动态路由预生成六个静态页面。
-- 服务名称与摘要在 `content/site.ts`，详细文案、配图和相关项目分组在 `content/services.ts`。页面结构包括需求、协助事项、咨询流程、准备清单、常见问题和其他服务入口；技术/人才与投资两页同时提供相关项目详情入口。
+- 首页六项主服务分别为技术移民 `/services/skilled`、人才移民 `/services/talent`、雇主担保 `/services/employer-sponsored`、投资移民 `/services/investment`、家庭团聚 `/services/family`、签证服务 `/services/visas`。`primaryServices` 控制首页排序和其他服务导航。
+- 签证服务页集中连接学生、工作和旅游三个详情页。原 `/services/skilled-talent` 与三个签证详情 URL 继续保留；共预生成十个静态服务页，旧咨询参数仍可识别。
+- 服务名称与摘要在 `content/site.ts`，详细文案、配图和相关项目分组在 `content/services.ts`。技术与人才项目分别呈现；雇主担保页提供美国 USCIS EB-3、加拿大 IRCC PNP 与澳大利亚内政部 186 官方资料入口，区分工作许可与移民方向，不作职位或雇主匹配承诺。
 - 页面样式位于 `app/services/services.css`，沿用蓝橙配色、圆角卡片及响应式图文布局。复用现有示意配图，没有添加真实案例或效果承诺。
 - 咨询链接 `/contact?service=<slug>` 通过 `ServiceContactContext` 显示所选服务及返回入口，邮件草稿自动带入服务主题和背景填写提示；未选择服务或参数无效时显示普通联系页。邮件仍需用户在自己的邮件应用中编辑、确认后发送。

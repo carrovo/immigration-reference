@@ -55,6 +55,9 @@
 .home-service-copy h3 { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin: 9px 0 12px; font-size: 20px; font-weight: 550; color: #2b3265; }
 .home-service-copy h3 span { color: #9198b6; font-size: 18px; font-weight: 400; }
 .home-service-copy p { font-size: 12px; line-height: 1.9; color: #737b91; }
+.home-service-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+.home-service-tags > span { padding: 3px 8px; border: 1px solid #e1e5f1; border-radius: 99px; color: #687297; font-size: 9px; background: #ffffff90; }
+.home-service-card[data-service='visas'] { background: #f4f6fd; }
 .home-page .destination-overview { margin-top: 32px; padding: 30px 32px; background: #f7f8fc; }
 .home-destination-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .home-destination-intro .eyebrow { font-size: 8px; margin-bottom: 8px; }

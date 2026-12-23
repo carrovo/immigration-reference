@@ -5,7 +5,7 @@ import './home.css';
 import { getProjects } from '@/lib/content';
 import { SearchBox } from '@/components/SearchBox';
 import { siteContent } from '@/content/site';
-import { services } from '@/content/services';
+import { primaryServices as services } from '@/content/services';
 import { countryName } from '@/lib/countries';
 import { DestinationCarousel } from '@/components/DestinationCarousel';
 
@@ -61,9 +61,9 @@ export default function HomePage() {
         </div>
         <div className="service-grid">
           {services.map((service, index) => (
-            <Link href={`/services/${service.slug}`} className="home-service-card" key={service.title}>
+            <Link href={`/services/${service.slug}`} className="home-service-card" data-service={service.slug} key={service.title}>
               <div className="home-service-image"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 760px) 100vw, 360px" unoptimized /><span aria-hidden="true">0{index + 1}</span></div>
-              <div className="home-service-copy"><small>{service.english}</small><h3>{service.title}<span aria-hidden="true">↗</span></h3><p>{service.description}</p></div>
+              <div className="home-service-copy"><small>{service.english}</small><h3>{service.title}<span aria-hidden="true">↗</span></h3><p>{service.description}</p>{service.subServices && <div className="home-service-tags"><span>学生签证</span><span>工作签证</span><span>旅游签证</span></div>}</div>
             </Link>
           ))}
         </div>
