@@ -1,10 +1,21 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import { destinationFor } from '@/lib/project-presentation';
+import './home.css';
 import { getProjects } from '@/lib/content';
 import { SearchBox } from '@/components/SearchBox';
 import { siteContent } from '@/content/site';
 import { countryName } from '@/lib/countries';
 
 const countries: Record<string, string> = { US: '美国', CA: '加拿大' };
+const serviceImages = [
+  { src: '/images/lifestyle/career.webp', alt: '专业人士交流学习的氛围示意', label: 'TALENT & OPPORTUNITY', href: '/projects' },
+  { src: '/images/destinations/gr.webp', alt: '希腊岛屿生活风景示意', label: 'A WORLD OF POSSIBILITIES', href: '/projects?type=investment' },
+  { src: '/images/lifestyle/family.webp', alt: '一家人在滨水公园散步的生活示意', label: 'CLOSER TOGETHER', href: '/contact' },
+  { src: '/images/lifestyle/education.webp', alt: '孩子们在老师引导下阅读的教育场景示意', label: 'ROOM TO GROW', href: '/contact' },
+  { src: '/images/lifestyle/career.webp', alt: '开放工作空间内交流的职业场景示意', label: 'YOUR NEXT OPPORTUNITY', href: '/contact' },
+  { src: '/images/destinations/nz.webp', alt: '新西兰湖泊与山地旅行风景示意', label: 'EXPLORE MORE', href: '/contact' },
+];
 const labels: Record<string, { name: string; subtitle: string }> = {
   'us-eb1a': { name: 'EB-1A', subtitle: '杰出人才移民' },
   'us-eb2-niw': { name: 'EB-2 NIW', subtitle: '国家利益豁免' },
@@ -17,9 +28,9 @@ export default function HomePage() {
     projects.filter((p) => p.slug === slug),
   );
   return (
-    <>
-      <section className="hero container" aria-labelledby="hero-title">
-        <p className="eyebrow">A CLEARER PATH FORWARD</p>
+    <div className="home-page">
+      <section className="hero container home-hero" aria-labelledby="hero-title">
+        <div className="home-hero-copy"><p className="eyebrow">A CLEARER PATH FORWARD</p>
         <h1 id="hero-title">
           看见更多可能。
           <br />
@@ -38,6 +49,13 @@ export default function HomePage() {
             微信与邮箱咨询 <span aria-hidden="true">→</span>
           </Link>
         </div>
+        <div className="home-hero-signature"><span aria-hidden="true" /> 昆明 · 美国 <i /> 从家庭需求，到海外日常</div>
+        </div>
+        <figure className="home-hero-visual">
+          <Image src="/images/lifestyle/family.webp" alt="一家三口在滨水公园散步的生活氛围示意" fill sizes="(max-width: 760px) 100vw, 560px" priority unoptimized />
+          <figcaption><small>FOR THE LIFE YOU IMAGINE</small><span>更好的下一程，<br />是生活的每一天。</span></figcaption>
+          <span className="home-photo-marker" aria-hidden="true">↗</span>
+        </figure>
         <div className="hero-index">
           <span>了解项目</span>
           <i aria-hidden="true" />
@@ -53,14 +71,14 @@ export default function HomePage() {
         </div>
         <div className="service-grid">
           {siteContent.services.map((service, index) => (
-            <article className="service-item" key={service.title}>
-              <span className="step-number" aria-hidden="true">0{index + 1}</span>
-              <h3>{service.title}</h3><p>{service.description}</p>
-            </article>
+            <Link href={serviceImages[index].href} className="home-service-card" key={service.title}>
+              <div className="home-service-image"><Image src={serviceImages[index].src} alt={serviceImages[index].alt} fill sizes="(max-width: 760px) 100vw, 360px" unoptimized /><span aria-hidden="true">0{index + 1}</span></div>
+              <div className="home-service-copy"><small>{serviceImages[index].label}</small><h3>{service.title}<span aria-hidden="true">↗</span></h3><p>{service.description}</p></div>
+            </Link>
           ))}
         </div>
         <div className="destination-overview">
-          <h3>主营国家与地区</h3>
+          <div className="home-destination-intro"><div><p className="eyebrow">WHERE WILL LIFE TAKE YOU?</p><h3>世界很大，找到向往的那一处。</h3></div><Link href="/projects" className="text-link">探索目的地 ↗</Link></div>
           <p>美国、加拿大、澳新、英国、欧洲及亚洲多个目的地的移民与签证咨询。</p>
           <ul>{siteContent.destinations.map(destination => {
             const country = projects.find(project => countryName(project.country) === destination)?.country;
@@ -89,14 +107,7 @@ export default function HomePage() {
                   href={`/projects/${project.slug}`}
                   className={`program-card program-${project.country.toLowerCase()}`}
                 >
-                  <div className="card-top">
-                    <span>{countries[project.country] ?? project.country}</span>
-                    <span className="card-index">0{i + 1}</span>
-                  </div>
-                  <div className="program-wordmark" aria-hidden="true">
-                    {project.country}
-                    <span>↗</span>
-                  </div>
+                  <div className="home-program-image"><Image src={destinationFor(project.country).image} alt="" fill sizes="(max-width: 760px) 100vw, 360px" unoptimized /><div className="card-top"><span>{countries[project.country] ?? project.country}</span><span className="card-index">0{i + 1}</span></div></div>
                   <div className="program-copy">
                     <h3>{label?.name ?? project.title}</h3>
                     <p className="program-subtitle">{label?.subtitle ?? project.programTags[0]}</p>
@@ -149,17 +160,10 @@ export default function HomePage() {
       </section>
       <section id="about" className="section section-soft" aria-labelledby="about-title">
         <div className="container about-grid">
-          <div className="about-art" aria-hidden="true">
-            <div className="about-orbit orbit-one" />
-            <div className="about-orbit orbit-two" />
-            <div className="about-orbit orbit-three" />
-            <span>
-              更远的视野。
-              <br />
-              <b>更近的了解。</b>
-            </span>
-            <small>JARDINS · KUNMING & UNITED STATES</small>
-          </div>
+          <figure className="home-about-visual">
+            <Image src="/images/destinations/us.webp" alt="纽约滨水城市风景氛围示意" fill sizes="(max-width: 760px) 100vw, 520px" unoptimized />
+            <figcaption><small>JARDINS · KUNMING & UNITED STATES</small><span>更远的视野。<br /><b>更近的了解。</b></span><div className="home-about-locations"><span>昆明 <small>KUNMING</small></span><i aria-hidden="true">↔</i><span>美国 <small>UNITED STATES</small></span></div></figcaption>
+          </figure>
           <div className="about-copy">
             <p className="eyebrow">ABOUT US</p>
             <h2 id="about-title" className="preserve-lines">
@@ -226,6 +230,7 @@ export default function HomePage() {
           <a href={`mailto:${siteContent.contactEmail}`} className="text-link">{siteContent.contactEmail} ↗</a>
         </div>
       </section>
-    </>
+      <p className="container home-image-note">配图为 AI 生成的生活与目的地氛围示意，不代表真实客户、团队或案例。</p>
+    </div>
   );
 }
