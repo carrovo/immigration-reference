@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContactChannels } from '@/components/ContactChannels';
+import { Suspense } from 'react';
+import { ServiceContactContext } from '@/components/ServiceContactContext';
 
 export const metadata: Metadata = {
   title: '联系我们',
@@ -15,7 +17,7 @@ export default function ContactPage() {
         <h1>下一程，从一次沟通开始。</h1>
         <p>微信聊想法，邮件说细节。选择适合你的方式，联系佳鼎出国咨询。</p>
       </div>
-      <ContactChannels />
+      <Suspense fallback={<ContactChannels />}><ServiceContactContext /></Suspense>
       <p className="section-description">还想先整理一下？<Link className="text-link" href="/assessment">生成咨询准备摘要 →</Link></p>
     </div>
   );

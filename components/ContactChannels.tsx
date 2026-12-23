@@ -21,7 +21,9 @@ function WechatCode({ consultant = false }: { consultant?: boolean }) {
   );
 }
 
-export function ContactChannels() {
+export function ContactChannels({ serviceTitle }: { serviceTitle?: string }) {
+  const subject = `佳鼎出国咨询｜${serviceTitle ?? '项目咨询'}`;
+  const emailDraft = `mailto:${siteContent.contactEmail}?subject=${encodeURIComponent(subject)}${serviceTitle ? `&body=${encodeURIComponent(`您好，我想咨询${serviceTitle}。\n\n意向国家或地区：\n个人或家庭背景：\n目前计划：\n希望了解的问题：\n`)}` : ''}`;
   return (
     <div className="contact-channels">
       <article className="contact-card contact-wechat">
@@ -42,7 +44,7 @@ export function ContactChannels() {
         <a className="contact-email" href={`mailto:${siteContent.contactEmail}`}>
           {siteContent.contactEmail}
         </a>
-        <a className="button button-secondary" href={`mailto:${siteContent.contactEmail}?subject=${encodeURIComponent('佳鼎出国咨询｜项目咨询')}`}>
+        <a className="button button-secondary" href={emailDraft}>
           打开邮件草稿 <span aria-hidden="true">↗</span>
         </a>
         <p className="contact-hint">点击后将调用你的邮件应用，确认内容后再发送。</p>

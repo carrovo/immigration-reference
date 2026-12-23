@@ -9,12 +9,12 @@ export const siteContent = {
   address: '云南省昆明市盘龙区东风东路36号建工大厦24层2402室',
   destinations: ['美国', '加拿大', '澳大利亚', '新西兰', '英国', '爱尔兰', '欧洲', '新加坡', '日本', '中国香港'],
   services: [
-    { title: '技术与人才移民', description: '结合教育、职业经历与专业背景，沟通技术及人才类移民方向。' },
-    { title: '投资移民', description: '围绕家庭目标与个人情况，了解投资移民类别和申请准备事项。' },
-    { title: '家庭团聚', description: '就配偶、子女及父母团聚需求，沟通相应的申请类别与准备方向。' },
-    { title: '学生签证', description: '结合学习计划，提供学生签证申请与材料准备相关咨询。' },
-    { title: '工作签证', description: '根据职业发展计划与意向国家，沟通工作签证申请相关事项。' },
-    { title: '旅游签证', description: '根据出行目的与个人情况，了解旅游签证申请与行前准备。' },
+    { slug: 'skilled-talent', title: '技术与人才移民', description: '结合教育、职业经历与专业背景，沟通技术及人才类移民方向。' },
+    { slug: 'investment', title: '投资移民', description: '围绕家庭目标与个人情况，了解投资移民类别和申请准备事项。' },
+    { slug: 'family', title: '家庭团聚', description: '就配偶、子女及父母团聚需求，沟通相应的申请类别与准备方向。' },
+    { slug: 'study', title: '学生签证', description: '结合学习计划，提供学生签证申请与材料准备相关咨询。' },
+    { slug: 'work', title: '工作签证', description: '根据职业发展计划与意向国家，沟通工作签证申请相关事项。' },
+    { slug: 'travel', title: '旅游签证', description: '根据出行目的与个人情况，了解旅游签证申请与行前准备。' },
   ],
   about: {
     title: '连接中美，\n让海外规划更贴近生活。',

@@ -1290,6 +1290,12 @@ h2 {
 .contact-card:nth-child(2) { background: #fff8ee; border-color: #f0e1c9; }
 .contact-account { background: #f7f8fc; }
 .wechat-code { height: auto; }
+.contact-service-context { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px 30px; margin: 0 0 28px; border: 1px solid #ede0c9; border-radius: 18px; background: #fff7e9; }
+.contact-service-context > div > span { font-size: 10px; letter-spacing: .08em; color: #9b7946; }
+.contact-service-context h2 { font-size: 23px; color: #363566; margin: 6px 0 8px; }
+.contact-service-context p { font-size: 12px; line-height: 1.9; color: #89806f; }
+.contact-service-context > a { font-size: 12px; flex-shrink: 0; }
+@media (max-width: 760px) { .contact-service-context { flex-direction: column; align-items: flex-start; padding: 24px; gap: 17px; } }
 .project-result { border-left: 3px solid #8a99cd; }
 .project-results > li:nth-child(even) .project-result { border-left-color: #dcaa54; }
 .project-result:hover { background: #f5f7ff; border-color: #8998cd; }

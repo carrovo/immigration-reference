@@ -169,3 +169,10 @@ npm run build
 - 新增家庭、孩子教育及职业交流三张人文配图，使用内置 imagegen 生成。压缩后的 WebP 位于 `public/images/lifestyle/`，完整提示词与素材说明见同目录的 `README.md`；首屏图片优先加载，其余按需加载。
 - 图片为氛围示意，页面已注明不代表真实客户、团队或案例。案例仍为明确占位。
 - 首屏 `components/DestinationCarousel.tsx` 复用七个目的地图，每 5 秒轮换，图片链接到对应 `country` 筛选并通过 `#project-results` 直接定位到项目结果区域；支持目的地按钮、前后切换和暂停，悬停、键盘聚焦、页面隐藏及减少动态效果偏好下停止自动播放。六项服务使用六张独立图片，技术研发补图及提示词见人文素材目录。
+
+## 六项服务与咨询衔接
+
+- 首页六项服务分别进入 `/services/skilled-talent`、`/services/investment`、`/services/family`、`/services/study`、`/services/work`、`/services/travel`，通过动态路由预生成六个静态页面。
+- 服务名称与摘要在 `content/site.ts`，详细文案、配图和相关项目分组在 `content/services.ts`。页面结构包括需求、协助事项、咨询流程、准备清单、常见问题和其他服务入口；技术/人才与投资两页同时提供相关项目详情入口。
+- 页面样式位于 `app/services/services.css`，沿用蓝橙配色、圆角卡片及响应式图文布局。复用现有示意配图，没有添加真实案例或效果承诺。
+- 咨询链接 `/contact?service=<slug>` 通过 `ServiceContactContext` 显示所选服务及返回入口，邮件草稿自动带入服务主题和背景填写提示；未选择服务或参数无效时显示普通联系页。邮件仍需用户在自己的邮件应用中编辑、确认后发送。

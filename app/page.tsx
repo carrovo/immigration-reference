@@ -5,18 +5,11 @@ import './home.css';
 import { getProjects } from '@/lib/content';
 import { SearchBox } from '@/components/SearchBox';
 import { siteContent } from '@/content/site';
+import { services } from '@/content/services';
 import { countryName } from '@/lib/countries';
 import { DestinationCarousel } from '@/components/DestinationCarousel';
 
 const countries: Record<string, string> = { US: '美国', CA: '加拿大' };
-const serviceImages = [
-  { src: '/images/lifestyle/technical.webp', alt: '工程师在实验室开展研发的职业场景示意', label: 'TALENT & OPPORTUNITY', href: '/projects' },
-  { src: '/images/destinations/gr.webp', alt: '希腊岛屿生活风景示意', label: 'A WORLD OF POSSIBILITIES', href: '/projects?type=investment' },
-  { src: '/images/lifestyle/family.webp', alt: '一家人在滨水公园散步的生活示意', label: 'CLOSER TOGETHER', href: '/contact' },
-  { src: '/images/lifestyle/education.webp', alt: '孩子们在老师引导下阅读的教育场景示意', label: 'ROOM TO GROW', href: '/contact' },
-  { src: '/images/lifestyle/career.webp', alt: '开放工作空间内交流的职业场景示意', label: 'YOUR NEXT OPPORTUNITY', href: '/contact' },
-  { src: '/images/destinations/nz.webp', alt: '新西兰湖泊与山地旅行风景示意', label: 'EXPLORE MORE', href: '/contact' },
-];
 const labels: Record<string, { name: string; subtitle: string }> = {
   'us-eb1a': { name: 'EB-1A', subtitle: '杰出人才移民' },
   'us-eb2-niw': { name: 'EB-2 NIW', subtitle: '国家利益豁免' },
@@ -61,16 +54,16 @@ export default function HomePage() {
           <span>准备下一步</span>
         </div>
       </section>
-      <section className="section container" aria-labelledby="services-title">
+      <section id="services" className="section container" aria-labelledby="services-title">
         <div className="section-heading">
           <div><p className="eyebrow">OUR SERVICES</p><h2 id="services-title">从身份规划，到海外生活。</h2></div>
           <Link href="/contact" className="text-link">聊聊你的需求 →</Link>
         </div>
         <div className="service-grid">
-          {siteContent.services.map((service, index) => (
-            <Link href={serviceImages[index].href} className="home-service-card" key={service.title}>
-              <div className="home-service-image"><Image src={serviceImages[index].src} alt={serviceImages[index].alt} fill sizes="(max-width: 760px) 100vw, 360px" unoptimized /><span aria-hidden="true">0{index + 1}</span></div>
-              <div className="home-service-copy"><small>{serviceImages[index].label}</small><h3>{service.title}<span aria-hidden="true">↗</span></h3><p>{service.description}</p></div>
+          {services.map((service, index) => (
+            <Link href={`/services/${service.slug}`} className="home-service-card" key={service.title}>
+              <div className="home-service-image"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 760px) 100vw, 360px" unoptimized /><span aria-hidden="true">0{index + 1}</span></div>
+              <div className="home-service-copy"><small>{service.english}</small><h3>{service.title}<span aria-hidden="true">↗</span></h3><p>{service.description}</p></div>
             </Link>
           ))}
         </div>
