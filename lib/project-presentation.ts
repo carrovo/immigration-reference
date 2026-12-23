@@ -14,6 +14,7 @@ export const projectCategories = [
   { id: 'all', label: '全部方向' },
   { id: 'talent', label: '人才发展' },
   { id: 'skilled', label: '技术移民' },
+  { id: 'employer', label: '雇主担保' },
   { id: 'investment', label: '投资与居留' },
 ] as const;
 export type ProjectCategory = (typeof projectCategories)[number]['id'];
@@ -21,6 +22,9 @@ export type ProjectCategory = (typeof projectCategories)[number]['id'];
 const presentation: Record<string, { shortName: string; category: ProjectCategory; status: string; focus: string }> = {
   'us-eb1a': { shortName: 'EB-1A', category: 'talent', status: '职业移民', focus: '专业成就与持续认可' },
   'us-eb2-niw': { shortName: 'EB-2 NIW', category: 'talent', status: '职业移民', focus: '事业价值与推进能力' },
+  'us-eb3': { shortName: 'EB-3', category: 'employer', status: '职业移民', focus: '真实岗位、劳工证与移民程序' },
+  'ca-atlantic-aip': { shortName: 'Atlantic AIP', category: 'employer', status: '永久居民申请', focus: '指定雇主、工作邀请与省背书' },
+  'au-employer-186': { shortName: 'ENS 186 · Direct Entry', category: 'employer', status: '永久居留签证', focus: '雇主提名、技能评估与类别条件' },
   'us-eb5': { shortName: 'EB-5', category: 'investment', status: '投资移民', focus: '合规投资与就业创造' },
   'ca-express-entry': { shortName: 'Express Entry', category: 'skilled', status: '永久居民申请', focus: '入池资格与邀请轮次' },
   'ca-pnp': { shortName: 'PNP', category: 'skilled', status: '省提名路径', focus: '省份需求与定居意向' },
@@ -38,6 +42,7 @@ export function projectPresentation(project: ProjectMeta) {
     focus: '结合个人背景了解要求',
   };
 }
-export function destinationFor(code: string) {
+export function destinationFor(code: string, projectSlug?: string) {
+  if (code === 'CA' && projectSlug === 'ca-atlantic-aip') return { english: 'ATLANTIC CANADA', scene: '加拿大哈利法克斯港风景氛围示意', image: '/images/destinations/atlantic-canada.webp' };
   return destinations[code] ?? { english: code, scene: '海外城市风景示意', image: destinations.US.image };
 }

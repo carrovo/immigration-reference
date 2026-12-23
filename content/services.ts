@@ -175,11 +175,10 @@ details['employer-sponsored'] = {
   questions: [
     { question: '雇主担保与工作签证是一回事吗？', answer: '不能简单等同。工作许可、临时签证与移民申请的身份性质及程序可能不同，应按目的地与具体类别分别了解。' },
     { question: '没有雇主，可以先咨询吗？', answer: '可以先梳理背景与目标；是否需要雇主、雇主与岗位应满足哪些条件，要按具体路径确认。本页不提供职位或雇主匹配承诺。' },
-  ], projectGroups: [],
-  pathways: [
-    { title: '美国 · EB-3 职业移民', description: '先了解雇主、长期岗位及劳工证等方面的要求与适用程序。', href: 'https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-third-preference-eb-3/', label: 'USCIS 官方介绍' },
-    { title: '加拿大 · 省提名方向', description: '各省类别及要求不同，涉及雇主或工作机会的方向需按省份具体核对；省提名并非全部要求雇主。', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html', label: 'IRCC 官方介绍' },
-    { title: '澳大利亚 · 雇主提名方向', description: '可从 Employer Nomination Scheme（186）官方页面了解雇主提名的具体类别与要求。', href: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186', label: '澳大利亚内政部官方介绍' },
+  ], projectGroups: [
+    { title: '美国 · 雇主职业移民', description: '从真实岗位与适用子类别开始了解。', slugs: ['us-eb3'] },
+    { title: '加拿大 · 大西洋雇主移民', description: '了解指定雇主、工作邀请及省背书之间的关系。', slugs: ['ca-atlantic-aip'] },
+    { title: '澳大利亚 · 雇主提名', description: '聚焦 186 Direct Entry；其他类别的要求须分别核对。', slugs: ['au-employer-186'] },
   ],
 };
 details.visas = {

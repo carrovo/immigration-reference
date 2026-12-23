@@ -50,7 +50,7 @@ export default async function ServicePage({ params }: Props) {
         {service.projectGroups.map(group => <div className="service-project-group" key={group.title}><div className="service-group-heading"><h3>{group.title}</h3><p>{group.description}</p></div><div className="service-project-grid">{group.slugs.flatMap(slug => {
           const project = projects.find(item => item.slug === slug);
           if (!project) return [];
-          return [<Link className="service-project-card" key={slug} href={`/projects/${slug}`}><div className="service-project-photo"><Image src={destinationFor(project.country).image} alt="" fill sizes="(max-width: 760px) 35vw, 150px" unoptimized /></div><div><small>{countryName(project.country)} · {projectPresentation(project).status}</small><h4>{project.title}</h4><span>了解项目 ↗</span></div></Link>];
+          return [<Link className="service-project-card" key={slug} href={`/projects/${slug}`}><div className="service-project-photo"><Image src={destinationFor(project.country, project.slug).image} alt="" fill sizes="(max-width: 760px) 35vw, 150px" unoptimized /></div><div><small>{countryName(project.country)} · {projectPresentation(project).status}</small><h4>{project.title}</h4><span>了解项目 ↗</span></div></Link>];
         })}</div></div>)}
       </section>}
 

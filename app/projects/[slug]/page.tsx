@@ -30,7 +30,7 @@ export default async function ProjectPage({ params }: PageProps) {
   const doc = getProjectBySlug(slug);
   if (!doc) notFound();
   const info = projectPresentation(doc);
-  const destination = destinationFor(doc.country);
+  const destination = destinationFor(doc.country, doc.slug);
   const tocItems = extractTOCFromContent(doc.content);
   const components = getMDXComponents({
     p: ({ children, ...props }) => {
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: PageProps) {
       </div>
       <section className="detail-related" aria-labelledby="related-title">
         <div className="discovery-section-heading"><div><p className="eyebrow">KEEP EXPLORING</p><h2 id="related-title">也许，你还想了解。</h2></div><Link className="text-link" href="/projects">全部项目 ↗</Link></div>
-        <div className="related-project-grid">{related.map(project => <Link className="related-project-card" href={`/projects/${project.slug}`} key={project.slug}><div><Image src={destinationFor(project.country).image} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" unoptimized /></div><section><small>{countryName(project.country)} · {projectPresentation(project).status}</small><h3>{project.title}</h3><span>了解项目 ↗</span></section></Link>)}</div>
+        <div className="related-project-grid">{related.map(project => <Link className="related-project-card" href={`/projects/${project.slug}`} key={project.slug}><div><Image src={destinationFor(project.country, project.slug).image} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" unoptimized /></div><section><small>{countryName(project.country)} · {projectPresentation(project).status}</small><h3>{project.title}</h3><span>了解项目 ↗</span></section></Link>)}</div>
       </section>
       <aside className="discovery-help"><div><p className="eyebrow">YOUR NEXT CHAPTER</p><h2>让下一步，更具体一点。</h2><p>从个人背景与家庭目标出发，一起讨论适合你的准备方向。</p></div><Link className="button button-primary" href="/contact">联系佳鼎顾问 ↗</Link></aside>
     </div>

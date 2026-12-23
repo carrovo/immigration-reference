@@ -161,7 +161,7 @@ npm run build
 - 详情页：目的地封面、项目概览、分区内容、步骤卡片、可横向滚动的要求表格、目录、官方来源及相关项目。政策正文没有因视觉改版而改写。
 - 展示信息与目的地图：`lib/project-presentation.ts`。新增 MDX 仍会自动进入列表，新增国家会使用默认风景封面，建议同时补充对应展示信息及图片。
 - 页面样式：`app/projects/projects.css`，由项目路由布局加载。
-- 配图为内置 imagegen 生成的目的地氛围示意，非办公室、客户或投资项目实景，页面已标注。7 张 WebP 资产及完整提示词记录位于 `public/images/destinations/`；所有素材随静态导出部署，不依赖第三方图片服务。
+- 配图为内置 imagegen 生成的目的地氛围示意，非办公室、客户或投资项目实景，页面已标注。WebP 资产及完整提示词记录位于 `public/images/destinations/`；所有素材随静态导出部署，不依赖第三方图片服务。
 
 ## 主页图文布局
 
@@ -174,6 +174,12 @@ npm run build
 
 - 首页六项主服务分别为技术移民 `/services/skilled`、人才移民 `/services/talent`、雇主担保 `/services/employer-sponsored`、投资移民 `/services/investment`、家庭团聚 `/services/family`、签证服务 `/services/visas`。`primaryServices` 控制首页排序和其他服务导航。
 - 签证服务页集中连接学生、工作和旅游三个详情页。原 `/services/skilled-talent` 与三个签证详情 URL 继续保留；共预生成十个静态服务页，旧咨询参数仍可识别。
-- 服务名称与摘要在 `content/site.ts`，详细文案、配图和相关项目分组在 `content/services.ts`。技术与人才项目分别呈现；雇主担保页提供美国 USCIS EB-3、加拿大 IRCC PNP 与澳大利亚内政部 186 官方资料入口，区分工作许可与移民方向，不作职位或雇主匹配承诺。
+- 服务名称与摘要在 `content/site.ts`，详细文案、配图和相关项目分组在 `content/services.ts`。技术与人才项目分别呈现；雇主担保服务页通过图片卡片进入美国 EB-3、加拿大 AIP、澳大利亚 186 Direct Entry 的站内详情，官方来源在详情底部保留，不作职位或雇主匹配承诺。
 - 页面样式位于 `app/services/services.css`，沿用蓝橙配色、圆角卡片及响应式图文布局。复用现有示意配图，没有添加真实案例或效果承诺。
 - 咨询链接 `/contact?service=<slug>` 通过 `ServiceContactContext` 显示所选服务及返回入口，邮件草稿自动带入服务主题和背景填写提示；未选择服务或参数无效时显示普通联系页。邮件仍需用户在自己的邮件应用中编辑、确认后发送。
+
+## 雇主相关项目资料
+
+- 新增 `content/projects/us-eb3.mdx`、`ca-atlantic-aip.mdx`、`au-employer-186.mdx`，共 13 个项目。新增 `type=employer` 筛选，兼容与国家、搜索条件组合。
+- EB-3 依据 USCIS 类别说明、劳工证政策与美国劳工部资料；AIP 依据 IRCC 的资格、工作邀请、安家计划、省背书和联邦申请页面；186 聚焦内政部 Direct Entry 类别，其他类别不套用同一条件。资料核对日期按本地时间记录为 2026-12-22，费用、排期与办理时间不作固定承诺。
+- `destinationFor(country, projectSlug)` 支持按项目选择图片；AIP 使用专门生成的哈利法克斯港示意图 `public/images/destinations/atlantic-canada.webp`，列表、服务卡、详情与相关推荐共用，不使用温哥华风景代指大西洋地区。

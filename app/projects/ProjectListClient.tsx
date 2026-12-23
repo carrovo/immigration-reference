@@ -85,7 +85,7 @@ export function ProjectListClient({ initialProjects, countries }: { initialProje
         {hasFilters && <div className="explorer-active-filters"><span>当前选择：{[country && countryName(country), type !== 'all' && projectCategories.find(c => c.id === type)?.label, legacyTag, q.trim()].filter(Boolean).join(' / ')}</span><button type="button" onClick={reset}>清除全部 ×</button></div>}
         <ul className="project-card-grid">
           {!filtered.length ? <li className="explorer-empty"><span aria-hidden="true">⌕</span><h3>暂时没有找到匹配项目</h3><p>试试其他目的地或申请方向，也可以直接与佳鼎顾问沟通。</p><button type="button" className="button button-primary" onClick={reset}>查看全部项目</button><Link href="/contact" className="text-link">联系顾问 →</Link></li> : filtered.map(project => {
-            const info = projectPresentation(project); const destination = destinationFor(project.country);
+            const info = projectPresentation(project); const destination = destinationFor(project.country, project.slug);
             return <li key={project.slug}><Link className="discovery-project-card" href={`/projects/${project.slug}`}>
               <div className="discovery-project-image"><Image src={destination.image} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized /><span>{countryName(project.country)} · {info.status}</span></div>
               <div className="discovery-project-copy"><p className="discovery-project-code">{info.shortName}</p><h3>{project.title}</h3><p className="discovery-project-summary">{project.summary}</p><div className="discovery-project-focus"><span>了解重点</span>{info.focus}</div><div className="discovery-project-footer"><span>核对于 {project.lastReviewed || '待核对'}</span><b>探索项目 <span aria-hidden="true">↗</span></b></div></div>

@@ -97,7 +97,7 @@ export default function HomePage() {
                   href={`/projects/${project.slug}`}
                   className={`program-card program-${project.country.toLowerCase()}`}
                 >
-                  <div className="home-program-image"><Image src={destinationFor(project.country).image} alt="" fill sizes="(max-width: 760px) 100vw, 360px" unoptimized /><div className="card-top"><span>{countries[project.country] ?? project.country}</span><span className="card-index">0{i + 1}</span></div></div>
+                  <div className="home-program-image"><Image src={destinationFor(project.country, project.slug).image} alt="" fill sizes="(max-width: 760px) 100vw, 360px" unoptimized /><div className="card-top"><span>{countries[project.country] ?? project.country}</span><span className="card-index">0{i + 1}</span></div></div>
                   <div className="program-copy">
                     <h3>{label?.name ?? project.title}</h3>
                     <p className="program-subtitle">{label?.subtitle ?? project.programTags[0]}</p>
